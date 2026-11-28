@@ -265,33 +265,39 @@
                     </div>
                 </section>
 
+                <!-- Bar Kontrol Sinkronisasi GAS (Hanya muncul saat Mode Admin aktif) -->
+                <div class="admin-only-control hidden flex flex-wrap items-center justify-between gap-3 bg-white px-4 py-3 rounded-2xl border border-slate-200/80 shadow-xs">
+                    <div class="flex items-center gap-2 text-xs text-slate-600">
+                        <i class="fa-solid fa-table text-emerald-600"></i>
+                        <span>Sumber Statistik: <strong id="gas-status-label" class="text-slate-800">Input Manual</strong></span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <button onclick="syncStatsFromGas(true)" id="btn-refresh-gas" class="hidden px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition flex items-center gap-1.5">
+                            <i class="fa-solid fa-arrows-rotate"></i>
+                            <span>Refresh Data</span>
+                        </button>
+                        <button onclick="openGasConfigModal()" class="px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition flex items-center gap-1.5 shadow-xs">
+                            <i class="fa-solid fa-link"></i>
+                            <span>Hubungkan URL GAS</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Kartu Statistik Singkat (Lebar Penuh 4 Kolom di Bawah Banner) -->
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-4" id="stats-grid">
+                    <!-- Diisi otomatis via JavaScript -->
+                </div>
+
+                <!-- Grid 2 Kolom di Bawah Kartu Statistik: Kolom Utama (Kiri) & Kolom Riwayat Ringkas (Kanan) -->
+                <div class="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
+
+                    <!-- Kolom Utama Halaman Dinamis (8 dari 12 kolom pada layar XL) -->
+                    <div class="xl:col-span-8 min-w-0 space-y-8">
+
                 <!-- =====================================================
-                     HALAMAN 1: BERANDA (Ringkasan Statistik, Pengumuman & Berita)
+                     HALAMAN 1: BERANDA (Ringkasan Pengumuman, Berita & Dokumentasi)
                      ===================================================== -->
                 <div id="view-beranda" class="page-view space-y-8 fade-in">
-                    <!-- Bar Kontrol Sinkronisasi GAS (Hanya muncul saat Mode Admin aktif) -->
-                    <div class="admin-only-control hidden flex flex-wrap items-center justify-between gap-3 bg-white px-4 py-3 rounded-2xl border border-slate-200/80 shadow-xs">
-                        <div class="flex items-center gap-2 text-xs text-slate-600">
-                            <i class="fa-solid fa-table text-emerald-600"></i>
-                            <span>Sumber Statistik: <strong id="gas-status-label" class="text-slate-800">Input Manual</strong></span>
-                        </div>
-                        <div class="flex items-center gap-2">
-                            <button onclick="syncStatsFromGas(true)" id="btn-refresh-gas" class="hidden px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition flex items-center gap-1.5">
-                                <i class="fa-solid fa-arrows-rotate"></i>
-                                <span>Refresh Data</span>
-                            </button>
-                            <button onclick="openGasConfigModal()" class="px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition flex items-center gap-1.5 shadow-xs">
-                                <i class="fa-solid fa-link"></i>
-                                <span>Hubungkan URL GAS</span>
-                            </button>
-                        </div>
-                    </div>
-
-                    <!-- Kartu Statistik Singkat -->
-                    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4" id="stats-grid">
-                        <!-- Diisi otomatis via JavaScript -->
-                    </div>
-
                     <!-- Grid Konten Beranda: Pemberitahuan Penting (Lebar Penuh) & Berita Terbaru -->
                     <div class="space-y-6">
                         <!-- Sorotan Pemberitahuan (Lebar penuh agar seluruh isi pengumuman terbaca utuh) -->
@@ -321,7 +327,7 @@
                                 </div>
                                 <button onclick="navigateTo('berita')" class="text-xs font-semibold text-skybrand-500 hover:underline">Semua Berita &rarr;</button>
                             </div>
-                            <div id="home-news-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                            <div id="home-news-list" class="grid grid-cols-1 md:grid-cols-2 gap-4">
                                 <!-- Diisi otomatis via JS -->
                             </div>
                         </div>
@@ -461,6 +467,47 @@
                         <!-- Diisi otomatis via JS -->
                     </div>
                 </div>
+
+                    </div> <!-- Akhir Kolom Utama (xl:col-span-8) -->
+
+                    <!-- =====================================================
+                         KOLOM KANAN (4 dari 12 kolom): 5 RIWAYAT RINGKAS PEMBERITAHUAN & BERITA
+                         ===================================================== -->
+                    <aside class="xl:col-span-4 space-y-6">
+                        <!-- Widget 1: 5 Riwayat Ringkas Pemberitahuan Terbaru -->
+                        <div class="bg-white rounded-3xl p-5 shadow-xs border border-slate-200/80">
+                            <div class="flex items-center justify-between pb-3 mb-3.5 border-b border-slate-100">
+                                <div class="flex items-center gap-2">
+                                    <div class="w-8 h-8 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center text-xs shrink-0">
+                                        <i class="fa-solid fa-clock-rotate-left"></i>
+                                    </div>
+                                    <h3 class="font-bold text-sm text-slate-900">Riwayat Pemberitahuan Terbaru</h3>
+                                </div>
+                                <button onclick="navigateTo('pemberitahuan')" class="text-[11px] font-semibold text-skybrand-500 hover:underline shrink-0">Semua</button>
+                            </div>
+                            <ul id="sidebar-recent-announcements" class="space-y-2.5">
+                                <!-- Diisi otomatis 5 item via JS -->
+                            </ul>
+                        </div>
+
+                        <!-- Widget 2: 5 Riwayat Ringkas Berita Terbaru -->
+                        <div class="bg-white rounded-3xl p-5 shadow-xs border border-slate-200/80">
+                            <div class="flex items-center justify-between pb-3 mb-3.5 border-b border-slate-100">
+                                <div class="flex items-center gap-2">
+                                    <div class="w-8 h-8 rounded-xl bg-skybrand-100 text-skybrand-500 flex items-center justify-center text-xs shrink-0">
+                                        <i class="fa-solid fa-newspaper"></i>
+                                    </div>
+                                    <h3 class="font-bold text-sm text-slate-900">Riwayat Berita Terbaru</h3>
+                                </div>
+                                <button onclick="navigateTo('berita')" class="text-[11px] font-semibold text-skybrand-500 hover:underline shrink-0">Semua</button>
+                            </div>
+                            <ul id="sidebar-recent-news" class="space-y-2.5">
+                                <!-- Diisi otomatis 5 item via JS -->
+                            </ul>
+                        </div>
+                    </aside>
+
+                </div> <!-- Akhir Grid 2 Kolom di Bawah Kartu Statistik -->
 
             </main>
 
@@ -1404,6 +1451,42 @@
                     </div>
                 </div>
             `}).join('');
+
+            // Widget Kolom Kanan: 5 Riwayat Ringkas Pemberitahuan Terbaru
+            const recentAnnEl = document.getElementById('sidebar-recent-announcements');
+            if (recentAnnEl) {
+                recentAnnEl.innerHTML = schoolData.announcements.length
+                    ? schoolData.announcements.slice(0, 5).map((ann, idx) => `
+                        <li onclick="navigateTo('pemberitahuan')" class="group cursor-pointer p-3 rounded-2xl bg-slate-50 hover:bg-amber-50/70 border border-slate-200/60 transition">
+                            <div class="flex items-center justify-between gap-2 mb-1">
+                                <span class="text-[10px] font-bold px-2 py-0.5 rounded-md ${ann.priority === 'Penting' ? 'bg-rose-100 text-rose-700' : 'bg-amber-100 text-amber-800'}">#${idx + 1} &bull; ${ann.priority}</span>
+                                <span class="text-[10px] text-slate-400">${ann.date}</span>
+                            </div>
+                            <p class="text-xs font-bold text-slate-800 group-hover:text-navy-900 line-clamp-2 leading-snug">${ann.title}</p>
+                        </li>
+                    `).join('')
+                    : `<li class="text-xs text-slate-400 text-center py-4">Belum ada riwayat pemberitahuan.</li>`;
+            }
+
+            // Widget Kolom Kanan: 5 Riwayat Ringkas Berita Terbaru
+            const recentNewsEl = document.getElementById('sidebar-recent-news');
+            if (recentNewsEl) {
+                recentNewsEl.innerHTML = schoolData.news.length
+                    ? schoolData.news.slice(0, 5).map((n, idx) => `
+                        <li onclick="openNewsDetail(${n.id})" class="group cursor-pointer p-3 rounded-2xl bg-slate-50 hover:bg-skybrand-100/50 border border-slate-200/60 transition flex items-start gap-2.5">
+                            <span class="w-6 h-6 rounded-lg bg-navy-900 text-white text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5">${idx + 1}</span>
+                            <div class="min-w-0 flex-1">
+                                <p class="text-xs font-bold text-slate-800 group-hover:text-skybrand-500 line-clamp-2 leading-snug">${n.title}</p>
+                                <div class="flex items-center gap-2 mt-1 text-[10px] text-slate-400">
+                                    <span class="font-semibold text-skybrand-500">${n.category}</span>
+                                    <span>&bull;</span>
+                                    <span>${n.date}</span>
+                                </div>
+                            </div>
+                        </li>
+                    `).join('')
+                    : `<li class="text-xs text-slate-400 text-center py-4">Belum ada riwayat berita.</li>`;
+            }
         }
 
         // ==========================================
