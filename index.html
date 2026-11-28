@@ -612,10 +612,32 @@
         </div>
     </div>
 
-    <!-- Modal Tambah Berita -->
+    <!-- Modal Edit Sambutan Banner -->
+    <div id="edit-banner-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl">
+            <h3 class="text-lg font-bold text-slate-900 mb-4">Edit Sambutan Banner</h3>
+            <div class="space-y-3.5 text-xs">
+                <div>
+                    <label class="block font-semibold text-slate-700 mb-1">Judul Utama Banner</label>
+                    <input type="text" id="input-banner-title" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-skybrand-500">
+                </div>
+                <div>
+                    <label class="block font-semibold text-slate-700 mb-1">Deskripsi Sambutan</label>
+                    <textarea id="input-banner-subtitle" rows="3" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-skybrand-500"></textarea>
+                </div>
+            </div>
+            <div class="flex justify-end gap-2 mt-6">
+                <button onclick="closeModal('edit-banner-modal')" class="px-4 py-2.5 rounded-xl bg-slate-100 text-slate-700 text-xs font-semibold">Batal</button>
+                <button onclick="saveBannerChanges()" class="px-5 py-2.5 rounded-xl bg-navy-900 text-white text-xs font-bold">Simpan Perubahan</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Tambah / Edit Berita -->
     <div id="add-news-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs">
         <div class="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl">
-            <h3 class="text-lg font-bold text-slate-900 mb-4">Tambah Berita Terbaru</h3>
+            <h3 id="news-modal-heading" class="text-lg font-bold text-slate-900 mb-4">Tambah Berita Terbaru</h3>
+            <input type="hidden" id="edit-news-id" value="">
             <div class="space-y-3.5 text-xs">
                 <div>
                     <label class="block font-semibold text-slate-700 mb-1">Judul Berita</label>
@@ -641,21 +663,26 @@
                     <input type="url" id="news-image" placeholder="Kosongkan untuk gambar ilustrasi otomatis" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300">
                 </div>
                 <div>
+                    <label class="block font-semibold text-slate-700 mb-1">Link Google Drive / Dokumen Utuh (Opsional)</label>
+                    <input type="url" id="news-drive-link" placeholder="https://drive.google.com/... (tampil sebagai tombol di bawah berita)" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300">
+                </div>
+                <div>
                     <label class="block font-semibold text-slate-700 mb-1">Isi Berita</label>
                     <textarea id="news-content" rows="4" placeholder="Tulis isi berita lengkap di sini..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-skybrand-500"></textarea>
                 </div>
             </div>
             <div class="flex justify-end gap-2 mt-6">
                 <button onclick="closeModal('add-news-modal')" class="px-4 py-2.5 rounded-xl bg-slate-100 text-slate-700 text-xs font-semibold">Batal</button>
-                <button onclick="submitNewNews()" class="px-5 py-2.5 rounded-xl bg-skybrand-500 text-white text-xs font-bold">Publikasikan Berita</button>
+                <button id="news-modal-submit-btn" onclick="submitNewNews()" class="px-5 py-2.5 rounded-xl bg-skybrand-500 text-white text-xs font-bold">Publikasikan Berita</button>
             </div>
         </div>
     </div>
 
-    <!-- Modal Tambah Pemberitahuan -->
+    <!-- Modal Tambah / Edit Pemberitahuan -->
     <div id="add-announcement-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs">
         <div class="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl">
-            <h3 class="text-lg font-bold text-slate-900 mb-4">Buat Pemberitahuan Baru</h3>
+            <h3 id="ann-modal-heading" class="text-lg font-bold text-slate-900 mb-4">Buat Pemberitahuan Baru</h3>
+            <input type="hidden" id="edit-ann-id" value="">
             <div class="space-y-3.5 text-xs">
                 <div>
                     <label class="block font-semibold text-slate-700 mb-1">Judul Pemberitahuan</label>
@@ -673,35 +700,14 @@
                     <label class="block font-semibold text-slate-700 mb-1">Isi Pemberitahuan</label>
                     <textarea id="ann-content" rows="4" placeholder="Detail pengumuman untuk siswa dan orang tua..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-amber-500"></textarea>
                 </div>
-            </div>
-            <div class="flex justify-end gap-2 mt-6">
-                <button onclick="closeModal('add-announcement-modal')" class="px-4 py-2.5 rounded-xl bg-slate-100 text-slate-700 text-xs font-semibold">Batal</button>
-                <button onclick="submitNewAnnouncement()" class="px-5 py-2.5 rounded-xl bg-amber-500 text-white text-xs font-bold">Terbitkan</button>
-            </div>
-        </div>
-    </div>
-
-    <!-- Modal Tambah Dokumentasi -->
-    <div id="add-gallery-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs">
-        <div class="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl">
-            <h3 class="text-lg font-bold text-slate-900 mb-4">Tambah Foto Dokumentasi</h3>
-            <div class="space-y-3.5 text-xs">
                 <div>
-                    <label class="block font-semibold text-slate-700 mb-1">Judul Kegiatan</label>
-                    <input type="text" id="gal-title" placeholder="Contoh: Ekstrakurikuler Pramuka Jumat" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300">
-                </div>
-                <div>
-                    <label class="block font-semibold text-slate-700 mb-1">Keterangan Singkat</label>
-                    <input type="text" id="gal-caption" placeholder="Deskripsi singkat momen kegiatan" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300">
-                </div>
-                <div>
-                    <label class="block font-semibold text-slate-700 mb-1">URL Foto (Opsional)</label>
-                    <input type="url" id="gal-image" placeholder="Kosongkan untuk ilustrasi galeri otomatis" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300">
+                    <label class="block font-semibold text-slate-700 mb-1">Link Google Drive / Surat Edaran Utuh (Opsional)</label>
+                    <input type="url" id="ann-drive-link" placeholder="https://drive.google.com/... (tombol unduh/lihat lampiran)" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-amber-500">
                 </div>
             </div>
             <div class="flex justify-end gap-2 mt-6">
                 <button onclick="closeModal('add-gallery-modal')" class="px-4 py-2.5 rounded-xl bg-slate-100 text-slate-700 text-xs font-semibold">Batal</button>
-                <button onclick="submitNewGallery()" class="px-5 py-2.5 rounded-xl bg-indigo-600 text-white text-xs font-bold">Simpan Dokumentasi</button>
+                <button id="gal-modal-submit-btn" onclick="submitNewGallery()" class="px-5 py-2.5 rounded-xl bg-indigo-600 text-white text-xs font-bold">Simpan Dokumentasi</button>
             </div>
         </div>
     </div>
@@ -709,9 +715,11 @@
     <!-- Modal Baca Detail Berita -->
     <div id="read-news-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs overflow-y-auto">
         <div class="bg-white rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl my-8">
-            <div class="relative h-56 sm:h-64 bg-slate-200">
-                <img id="detail-news-img" src="" onerror="this.onerror=null; this.src='https://placehold.co/800x500/0a2540/ffffff?text=SD+Negeri+Kapuk+01';" alt="Gambar Berita" class="w-full h-full object-cover">
-                <button onclick="closeModal('read-news-modal')" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-slate-900/70 text-white hover:bg-slate-900 flex items-center justify-center">
+            <div class="relative bg-slate-900 flex items-center justify-center">
+                <a id="detail-news-img-link" href="#" target="_blank" rel="noopener noreferrer" class="w-full flex items-center justify-center group" title="Klik untuk membuka gambar ukuran penuh di tab baru">
+                    <img id="detail-news-img" src="" onerror="this.onerror=null; this.src='https://placehold.co/800x500/0a2540/ffffff?text=SD+Negeri+Kapuk+01';" alt="Gambar Berita" class="w-full max-h-[65vh] object-contain">
+                </a>
+                <button onclick="closeModal('read-news-modal')" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-slate-900/75 text-white hover:bg-slate-900 flex items-center justify-center shadow-md">
                     <i class="fa-solid fa-xmark"></i>
                 </button>
             </div>
@@ -724,6 +732,15 @@
                 </div>
                 <h3 id="detail-news-title" class="text-xl sm:text-2xl font-extrabold text-slate-900 mb-4"></h3>
                 <p id="detail-news-body" class="text-sm text-slate-600 leading-relaxed whitespace-pre-line"></p>
+                
+                <!-- Tautan Lampiran / Gambar Utuh Google Drive -->
+                <div class="mt-6 pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
+                    <a id="detail-news-drive-btn" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-skybrand-500 hover:bg-navy-800 text-white text-xs font-bold shadow-sm transition">
+                        <i class="fa-brands fa-google-drive text-sm"></i>
+                        <span id="detail-news-drive-label">Lihat Gambar / Dokumen Utuh di Google Drive</span>
+                        <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                    </a>
+                </div>
             </div>
         </div>
     </div>
@@ -1217,67 +1234,13 @@
                     </div>
                     <h3 class="font-bold text-sm text-slate-900 line-clamp-1">${ann.title}</h3>
                     <p class="text-xs text-slate-600 line-clamp-2 mt-1">${ann.content}</p>
+                    ${ann.driveLink ? `
+                        <a href="${ann.driveLink}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-[11px] font-bold text-skybrand-500 hover:underline mt-2">
+                            <i class="fa-brands fa-google-drive"></i> Buka Lampiran Google Drive
+                        </a>
+                    ` : ''}
                 </div>
             `).join('');
-
-            // Berita di Beranda (Max 2)
-            document.getElementById('home-news-list').innerHTML = schoolData.news.slice(0, 2).map(n => `
-                <article onclick="openNewsDetail(${n.id})" class="cursor-pointer group rounded-2xl border border-slate-200/80 overflow-hidden bg-slate-50/50 hover:bg-white hover:shadow-md transition flex flex-col">
-                    <div class="h-36 overflow-hidden bg-slate-200 relative">
-                        <img src="${normalizeImageUrl(n.image)}" onerror="this.onerror=null; this.src='https://placehold.co/600x400/0a2540/ffffff?text=SDN+Kapuk+01';" alt="${n.title}" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
-                        <span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-lg bg-navy-900/85 text-white text-[10px] font-semibold">${n.category}</span>
-                    </div>
-                    <div class="p-4 flex-1 flex flex-col justify-between">
-                        <div>
-                            <span class="text-[11px] text-slate-400">${n.date}</span>
-                            <h3 class="font-bold text-sm text-slate-900 group-hover:text-skybrand-500 transition line-clamp-2 mt-0.5">${n.title}</h3>
-                        </div>
-                        <span class="text-xs font-semibold text-skybrand-500 mt-3 inline-block">Baca selengkapnya &rarr;</span>
-                    </div>
-                </article>
-            `).join('');
-
-            // Galeri di Beranda (Max 3)
-            document.getElementById('home-gallery-list').innerHTML = schoolData.gallery.slice(0, 3).map(g => `
-                <div class="group relative rounded-2xl overflow-hidden h-48 bg-slate-200 shadow-xs">
-                    <img src="${normalizeImageUrl(g.image)}" onerror="this.onerror=null; this.src='https://placehold.co/600x400/184e8a/ffffff?text=Dokumentasi+SDN+Kapuk+01';" alt="${g.title}" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
-                    <div class="absolute inset-0 bg-gradient-to-t from-navy-950/90 via-navy-900/20 to-transparent flex flex-col justify-end p-4 text-white">
-                        <span class="text-[10px] text-sky-300 font-semibold">${g.date}</span>
-                        <h4 class="font-bold text-sm line-clamp-1">${g.title}</h4>
-                    </div>
-                </div>
-            `).join('');
-
-            // Halaman Profil
-            document.getElementById('profile-description').textContent = schoolData.profile.description;
-            document.getElementById('profile-visi').textContent = `"${schoolData.profile.visi}"`;
-            document.getElementById('profile-misi').innerHTML = schoolData.profile.misi.map(m => `<li>${m}</li>`).join('');
-
-            // Halaman Semua Berita
-            document.getElementById('all-news-grid').innerHTML = schoolData.news.map(n => `
-                <article class="rounded-3xl border border-slate-200/80 overflow-hidden bg-white shadow-xs hover:shadow-lg transition flex flex-col justify-between">
-                    <div>
-                        <div class="h-48 overflow-hidden bg-slate-200 relative">
-                            <img src="${normalizeImageUrl(n.image)}" onerror="this.onerror=null; this.src='https://placehold.co/600x400/0a2540/ffffff?text=SDN+Kapuk+01';" alt="${n.title}" class="w-full h-full object-cover">
-                            <span class="absolute top-3 left-3 px-3 py-1 rounded-xl bg-navy-900/90 text-white text-xs font-semibold">${n.category}</span>
-                            ${isAdminMode ? `<button onclick="deleteNews(${n.id})" class="absolute top-3 right-3 w-8 h-8 rounded-xl bg-rose-600 text-white hover:bg-rose-700 flex items-center justify-center shadow-md" title="Hapus Berita"><i class="fa-solid fa-trash text-xs"></i></button>` : ''}
-                        </div>
-                        <div class="p-5">
-                            <div class="flex items-center gap-2 text-xs text-slate-400 mb-1.5">
-                                <span>${n.date}</span> &bull; <span>${n.author}</span>
-                            </div>
-                            <h3 class="font-bold text-base text-slate-900 mb-2 line-clamp-2">${n.title}</h3>
-                            <p class="text-xs text-slate-600 line-clamp-3 leading-relaxed">${n.content}</p>
-                        </div>
-                    </div>
-                    <div class="px-5 pb-5">
-                        <button onclick="openNewsDetail(${n.id})" class="w-full py-2.5 rounded-xl bg-slate-100 hover:bg-skybrand-500 hover:text-white text-navy-900 text-xs font-bold transition">
-                            Baca Selengkapnya
-                        </button>
-                    </div>
-                </article>
-            `).join('');
-
             // Halaman Semua Pemberitahuan
             document.getElementById('all-announcements-list').innerHTML = schoolData.announcements.map(ann => `
                 <div class="bg-white rounded-3xl p-6 shadow-xs border border-slate-200/80 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
@@ -1288,27 +1251,26 @@
                         </div>
                         <h3 class="font-bold text-lg text-slate-900">${ann.title}</h3>
                         <p class="text-sm text-slate-600 leading-relaxed">${ann.content}</p>
+                        ${ann.driveLink ? `
+                            <div class="pt-2">
+                                <a href="${ann.driveLink}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-skybrand-100/70 hover:bg-skybrand-500 text-navy-900 hover:text-white text-xs font-bold transition">
+                                    <i class="fa-brands fa-google-drive"></i>
+                                    <span>Buka Dokumen / Lampiran di Google Drive</span>
+                                    <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                                </a>
+                            </div>
+                        ` : ''}
                     </div>
                     ${isAdminMode ? `
-                        <button onclick="deleteAnnouncement(${ann.id})" class="shrink-0 px-3.5 py-2 rounded-xl bg-rose-50 hover:bg-rose-600 text-rose-600 hover:text-white text-xs font-bold transition flex items-center gap-1.5">
-                            <i class="fa-solid fa-trash"></i> Hapus
-                        </button>
+                        <div class="shrink-0 flex items-center gap-2">
+                            <button onclick="openEditAnnouncementModal(${ann.id})" class="px-3.5 py-2 rounded-xl bg-amber-100 hover:bg-amber-400 text-amber-900 hover:text-navy-950 text-xs font-bold transition flex items-center gap-1.5">
+                                <i class="fa-solid fa-pen"></i> Edit
+                            </button>
+                            <button onclick="deleteAnnouncement(${ann.id})" class="px-3.5 py-2 rounded-xl bg-rose-50 hover:bg-rose-600 text-rose-600 hover:text-white text-xs font-bold transition flex items-center gap-1.5">
+                                <i class="fa-solid fa-trash"></i> Hapus
+                            </button>
+                        </div>
                     ` : ''}
-                </div>
-            `).join('');
-
-            // Halaman Semua Dokumentasi
-            document.getElementById('all-gallery-grid').innerHTML = schoolData.gallery.map(g => `
-                <div class="bg-white rounded-3xl overflow-hidden border border-slate-200/80 shadow-xs hover:shadow-md transition group">
-                    <div class="h-56 overflow-hidden bg-slate-200 relative">
-                        <img src="${normalizeImageUrl(g.image)}" onerror="this.onerror=null; this.src='https://placehold.co/700x500/0a2540/ffffff?text=Dokumentasi+Sekolah';" alt="${g.title}" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
-                        ${isAdminMode ? `<button onclick="deleteGallery(${g.id})" class="absolute top-3 right-3 w-8 h-8 rounded-xl bg-rose-600 text-white hover:bg-rose-700 flex items-center justify-center shadow-md" title="Hapus Foto"><i class="fa-solid fa-trash text-xs"></i></button>` : ''}
-                    </div>
-                    <div class="p-5">
-                        <span class="text-[11px] font-semibold text-skybrand-500">${g.date}</span>
-                        <h3 class="font-bold text-base text-slate-900 mt-0.5">${g.title}</h3>
-                        <p class="text-xs text-slate-500 mt-1">${g.caption}</p>
-                    </div>
                 </div>
             `).join('');
         }
@@ -1392,72 +1354,52 @@
                     saveToLocalStorage();
                     renderAll();
                     updateCloudBadge(isCloudConnected ? 'connected' : 'gas');
-
-                    if (changed && isCloudConnected && schoolDocRef) {
-                        await setDoc(schoolDocRef, schoolData);
-                    }
                     if (forceRefresh) {
-                        showToast(`Sinkronisasi Google Sheets berhasil (${data.updatedAt || 'Baru saja'})`);
+                        showToast(`Data berhasil disinkronkan (${data.updatedAt || 'Baru saja'})`);
+                    } else if (changed) {
+                        showToast("Data terbaru berhasil dimuat dari Google Sheets!");
                     }
-                } else if (forceRefresh) {
-                    showToast("Gagal membaca respon GAS: " + (data.message || "Format tidak valid"));
+                } else {
+                    throw new Error(data?.message || "Respon GAS tidak valid.");
                 }
             } catch (err) {
-                console.warn("Sinkronisasi GAS dilewati:", err);
-                if (forceRefresh) {
-                    showToast("Tidak dapat terhubung ke URL GAS. Pastikan akses Web App diatur ke 'Anyone'.");
-                }
+                console.error("Gagal sinkronisasi GAS:", err);
+                if (forceRefresh) showToast("Gagal mengambil data GAS. Pastikan URL & izin 'Anyone' aktif.");
             } finally {
                 if (btn) btn.innerHTML = `<i class="fa-solid fa-arrows-rotate"></i><span>Refresh Data</span>`;
             }
         };
 
-        // Edit Statistik
-        window.editStat = async function(key, label) {
-            const currentVal = schoolData.stats[key];
-            const modalId = 'quick-stat-modal';
-            let existing = document.getElementById(modalId);
-            if (existing) existing.remove();
-
-            const modalHtml = `
-                <div id="${modalId}" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs">
-                    <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl">
-                        <h3 class="text-base font-bold text-slate-900 mb-3">Ubah Data: ${label}</h3>
-                        <input type="text" id="quick-stat-input" value="${currentVal}" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-bold mb-4">
-                        <div class="flex justify-end gap-2">
-                            <button onclick="document.getElementById('${modalId}').remove()" class="px-4 py-2 rounded-xl bg-slate-100 text-xs font-semibold">Batal</button>
-                            <button id="save-quick-stat-btn" class="px-4 py-2 rounded-xl bg-navy-900 text-white text-xs font-bold">Simpan</button>
-                        </div>
-                    </div>
-                </div>
-            `;
-            document.body.insertAdjacentHTML('beforeend', modalHtml);
-            document.getElementById('save-quick-stat-btn').onclick = async () => {
-                const val = document.getElementById('quick-stat-input').value.trim();
-                if (val) {
-                    schoolData.stats[key] = val;
-                    document.getElementById(modalId).remove();
-                    await saveSchoolDataToCloud();
-                }
-            };
-        };
-
-        // Edit Banner
+        // Edit Sambutan Banner
         window.openEditBannerModal = function() {
             document.getElementById('input-banner-title').value = schoolData.banner.title;
             document.getElementById('input-banner-subtitle').value = schoolData.banner.subtitle;
             document.getElementById('edit-banner-modal').classList.remove('hidden');
         };
         window.saveBannerChanges = async function() {
-            const t = document.getElementById('input-banner-title').value.trim();
-            const s = document.getElementById('input-banner-subtitle').value.trim();
-            if (t) schoolData.banner.title = t;
-            if (s) schoolData.banner.subtitle = s;
+            const title = document.getElementById('input-banner-title').value.trim();
+            const subtitle = document.getElementById('input-banner-subtitle').value.trim();
+            if (!title) {
+                showToast("Judul banner wajib diisi!");
+                return;
+            }
+            schoolData.banner.title = title;
+            schoolData.banner.subtitle = subtitle;
             closeModal('edit-banner-modal');
             await saveSchoolDataToCloud();
         };
 
-        // Edit Profil
+        // Edit Statistik Manual
+        window.editStat = async function(key, label) {
+            const currentVal = schoolData.stats[key] || '';
+            const newVal = prompt(`Masukkan nilai baru untuk ${label}:`, currentVal);
+            if (newVal !== null && newVal.trim() !== '') {
+                schoolData.stats[key] = newVal.trim();
+                await saveSchoolDataToCloud();
+            }
+        };
+
+        // Edit Profil, Visi & Misi
         window.openEditProfileModal = function() {
             document.getElementById('input-profile-desc').value = schoolData.profile.description;
             document.getElementById('input-profile-visi').value = schoolData.profile.visi;
@@ -1465,26 +1407,50 @@
             document.getElementById('edit-profile-modal').classList.remove('hidden');
         };
         window.saveProfileChanges = async function() {
-            schoolData.profile.description = document.getElementById('input-profile-desc').value.trim();
-            schoolData.profile.visi = document.getElementById('input-profile-visi').value.trim();
-            const misiLines = document.getElementById('input-profile-misi').value.split('\n').map(l => l.trim()).filter(Boolean);
-            if (misiLines.length > 0) schoolData.profile.misi = misiLines;
+            const desc = document.getElementById('input-profile-desc').value.trim();
+            const visi = document.getElementById('input-profile-visi').value.trim();
+            const misiRaw = document.getElementById('input-profile-misi').value.trim();
+            schoolData.profile.description = desc;
+            schoolData.profile.visi = visi;
+            schoolData.profile.misi = misiRaw.split('\n').map(m => m.trim()).filter(Boolean);
             closeModal('edit-profile-modal');
             await saveSchoolDataToCloud();
         };
 
-        // Berita
+        // Berita (Tambah & Edit)
         window.openAddNewsModal = function() {
+            document.getElementById('edit-news-id').value = '';
+            document.getElementById('news-modal-heading').textContent = 'Tambah Berita Terbaru';
+            document.getElementById('news-modal-submit-btn').textContent = 'Publikasikan Berita';
             document.getElementById('news-title').value = '';
+            document.getElementById('news-category').value = 'Kegiatan';
+            document.getElementById('news-author').value = 'Admin Sekolah';
             document.getElementById('news-image').value = '';
+            document.getElementById('news-drive-link').value = '';
             document.getElementById('news-content').value = '';
             document.getElementById('add-news-modal').classList.remove('hidden');
         };
+        window.openEditNewsModal = function(id) {
+            const item = schoolData.news.find(n => n.id === id);
+            if (!item) return;
+            document.getElementById('edit-news-id').value = item.id;
+            document.getElementById('news-modal-heading').textContent = 'Edit Berita';
+            document.getElementById('news-modal-submit-btn').textContent = 'Simpan Perubahan';
+            document.getElementById('news-title').value = item.title;
+            document.getElementById('news-category').value = item.category;
+            document.getElementById('news-author').value = item.author;
+            document.getElementById('news-image').value = item.image || '';
+            document.getElementById('news-drive-link').value = item.driveLink || '';
+            document.getElementById('news-content').value = item.content;
+            document.getElementById('add-news-modal').classList.remove('hidden');
+        };
         window.submitNewNews = async function() {
+            const editId = document.getElementById('edit-news-id').value;
             const title = document.getElementById('news-title').value.trim();
             const category = document.getElementById('news-category').value;
             const author = document.getElementById('news-author').value.trim() || 'Admin Sekolah';
             const rawImg = document.getElementById('news-image').value.trim();
+            const driveLink = document.getElementById('news-drive-link').value.trim();
             const image = normalizeImageUrl(rawImg) || `https://placehold.co/800x500/0a2540/ffffff?text=${encodeURIComponent(title.slice(0, 22))}`;
             const content = document.getElementById('news-content').value.trim();
 
@@ -1493,11 +1459,21 @@
                 return;
             }
 
-            const today = new Date().toLocaleDateString('id-ID', { day: '2-digit', month: 'long', year: 'numeric' });
-            schoolData.news.unshift({
-                id: Date.now(),
-                title, category, date: today, author, image, content
-            });
+            if (editId) {
+                const idx = schoolData.news.findIndex(n => String(n.id) === String(editId));
+                if (idx !== -1) {
+                    schoolData.news[idx] = {
+                        ...schoolData.news[idx],
+                        title, category, author, image, driveLink, content
+                    };
+                }
+            } else {
+                const today = new Date().toLocaleDateString('id-ID', { day: '2-digit', month: 'long', year: 'numeric' });
+                schoolData.news.unshift({
+                    id: Date.now(),
+                    title, category, date: today, author, image, driveLink, content
+                });
+            }
 
             closeModal('add-news-modal');
             await saveSchoolDataToCloud();
@@ -1509,34 +1485,76 @@
         window.openNewsDetail = function(id) {
             const item = schoolData.news.find(n => n.id === id);
             if (!item) return;
-            document.getElementById('detail-news-img').src = normalizeImageUrl(item.image);
+            const imgUrl = normalizeImageUrl(item.image);
+            document.getElementById('detail-news-img').src = imgUrl;
+            document.getElementById('detail-news-img-link').href = item.driveLink || imgUrl;
             document.getElementById('detail-news-cat').textContent = item.category;
             document.getElementById('detail-news-date').textContent = item.date;
             document.getElementById('detail-news-author').textContent = item.author;
             document.getElementById('detail-news-title').textContent = item.title;
             document.getElementById('detail-news-body').textContent = item.content;
+
+            const driveBtn = document.getElementById('detail-news-drive-btn');
+            const driveLabel = document.getElementById('detail-news-drive-label');
+            if (item.driveLink) {
+                driveBtn.href = item.driveLink;
+                driveLabel.textContent = "Buka Folder / Dokumen Utuh di Google Drive";
+            } else {
+                driveBtn.href = imgUrl;
+                driveLabel.textContent = "Lihat Gambar Ukuran Penuh";
+            }
+
             document.getElementById('read-news-modal').classList.remove('hidden');
         };
 
-        // Pemberitahuan
+        // Pemberitahuan (Tambah & Edit)
         window.openAddAnnouncementModal = function() {
+            document.getElementById('edit-ann-id').value = '';
+            document.getElementById('ann-modal-heading').textContent = 'Buat Pemberitahuan Baru';
+            document.getElementById('ann-modal-submit-btn').textContent = 'Terbitkan';
             document.getElementById('ann-title').value = '';
+            document.getElementById('ann-priority').value = 'Penting';
             document.getElementById('ann-content').value = '';
+            document.getElementById('ann-drive-link').value = '';
+            document.getElementById('add-announcement-modal').classList.remove('hidden');
+        };
+        window.openEditAnnouncementModal = function(id) {
+            const item = schoolData.announcements.find(a => a.id === id);
+            if (!item) return;
+            document.getElementById('edit-ann-id').value = item.id;
+            document.getElementById('ann-modal-heading').textContent = 'Edit Pemberitahuan';
+            document.getElementById('ann-modal-submit-btn').textContent = 'Simpan Perubahan';
+            document.getElementById('ann-title').value = item.title;
+            document.getElementById('ann-priority').value = item.priority;
+            document.getElementById('ann-content').value = item.content;
+            document.getElementById('ann-drive-link').value = item.driveLink || '';
             document.getElementById('add-announcement-modal').classList.remove('hidden');
         };
         window.submitNewAnnouncement = async function() {
+            const editId = document.getElementById('edit-ann-id').value;
             const title = document.getElementById('ann-title').value.trim();
             const priority = document.getElementById('ann-priority').value;
             const content = document.getElementById('ann-content').value.trim();
+            const driveLink = document.getElementById('ann-drive-link').value.trim();
             if (!title || !content) {
                 showToast("Judul dan isi pemberitahuan wajib diisi!");
                 return;
             }
-            const today = new Date().toLocaleDateString('id-ID', { day: '2-digit', month: 'long', year: 'numeric' });
-            schoolData.announcements.unshift({
-                id: Date.now(),
-                title, priority, date: today, content
-            });
+            if (editId) {
+                const idx = schoolData.announcements.findIndex(a => String(a.id) === String(editId));
+                if (idx !== -1) {
+                    schoolData.announcements[idx] = {
+                        ...schoolData.announcements[idx],
+                        title, priority, content, driveLink
+                    };
+                }
+            } else {
+                const today = new Date().toLocaleDateString('id-ID', { day: '2-digit', month: 'long', year: 'numeric' });
+                schoolData.announcements.unshift({
+                    id: Date.now(),
+                    title, priority, date: today, content, driveLink
+                });
+            }
             closeModal('add-announcement-modal');
             await saveSchoolDataToCloud();
         };
@@ -1545,14 +1563,29 @@
             await saveSchoolDataToCloud();
         };
 
-        // Dokumentasi
+        // Dokumentasi (Tambah & Edit)
         window.openAddGalleryModal = function() {
+            document.getElementById('edit-gal-id').value = '';
+            document.getElementById('gal-modal-heading').textContent = 'Tambah Foto Dokumentasi';
+            document.getElementById('gal-modal-submit-btn').textContent = 'Simpan Dokumentasi';
             document.getElementById('gal-title').value = '';
             document.getElementById('gal-caption').value = '';
             document.getElementById('gal-image').value = '';
             document.getElementById('add-gallery-modal').classList.remove('hidden');
         };
+        window.openEditGalleryModal = function(id) {
+            const item = schoolData.gallery.find(g => g.id === id);
+            if (!item) return;
+            document.getElementById('edit-gal-id').value = item.id;
+            document.getElementById('gal-modal-heading').textContent = 'Edit Foto Dokumentasi';
+            document.getElementById('gal-modal-submit-btn').textContent = 'Simpan Perubahan';
+            document.getElementById('gal-title').value = item.title;
+            document.getElementById('gal-caption').value = item.caption || '';
+            document.getElementById('gal-image').value = item.image || '';
+            document.getElementById('add-gallery-modal').classList.remove('hidden');
+        };
         window.submitNewGallery = async function() {
+            const editId = document.getElementById('edit-gal-id').value;
             const title = document.getElementById('gal-title').value.trim();
             const caption = document.getElementById('gal-caption').value.trim() || 'Dokumentasi kegiatan SD Negeri Kapuk 01';
             const rawImg = document.getElementById('gal-image').value.trim();
@@ -1561,11 +1594,21 @@
                 showToast("Judul kegiatan wajib diisi!");
                 return;
             }
-            const monthYear = new Date().toLocaleDateString('id-ID', { month: 'long', year: 'numeric' });
-            schoolData.gallery.unshift({
-                id: Date.now(),
-                title, caption, date: monthYear, image
-            });
+            if (editId) {
+                const idx = schoolData.gallery.findIndex(g => String(g.id) === String(editId));
+                if (idx !== -1) {
+                    schoolData.gallery[idx] = {
+                        ...schoolData.gallery[idx],
+                        title, caption, image
+                    };
+                }
+            } else {
+                const monthYear = new Date().toLocaleDateString('id-ID', { month: 'long', year: 'numeric' });
+                schoolData.gallery.unshift({
+                    id: Date.now(),
+                    title, caption, date: monthYear, image
+                });
+            }
             closeModal('add-gallery-modal');
             await saveSchoolDataToCloud();
         };
