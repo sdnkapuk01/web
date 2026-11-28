@@ -292,28 +292,26 @@
                         <!-- Diisi otomatis via JavaScript -->
                     </div>
 
-                    <!-- Grid 2 Kolom Konten Beranda: Pemberitahuan Penting & Berita Terbaru -->
-                    <div class="grid grid-cols-1 xl:grid-cols-12 gap-6">
-                        <!-- Sorotan Pemberitahuan (5 kolom) -->
-                        <div class="xl:col-span-5 bg-white rounded-3xl p-6 shadow-xs border border-slate-200/80 flex flex-col justify-between">
-                            <div>
-                                <div class="flex items-center justify-between mb-5">
-                                    <div class="flex items-center gap-2.5">
-                                        <div class="w-9 h-9 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center">
-                                            <i class="fa-solid fa-bullhorn"></i>
-                                        </div>
-                                        <h2 class="font-bold text-lg text-slate-900">Pemberitahuan</h2>
+                    <!-- Grid Konten Beranda: Pemberitahuan Penting (Lebar Penuh) & Berita Terbaru -->
+                    <div class="space-y-6">
+                        <!-- Sorotan Pemberitahuan (Lebar penuh agar seluruh isi pengumuman terbaca utuh) -->
+                        <div class="bg-white rounded-3xl p-6 shadow-xs border border-slate-200/80">
+                            <div class="flex items-center justify-between mb-5">
+                                <div class="flex items-center gap-2.5">
+                                    <div class="w-9 h-9 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center">
+                                        <i class="fa-solid fa-bullhorn"></i>
                                     </div>
-                                    <button onclick="navigateTo('pemberitahuan')" class="text-xs font-semibold text-skybrand-500 hover:underline">Lihat Semua &rarr;</button>
+                                    <h2 class="font-bold text-lg text-slate-900">Pemberitahuan</h2>
                                 </div>
-                                <div id="home-announcements-list" class="space-y-3">
-                                    <!-- Diisi otomatis via JS -->
-                                </div>
+                                <button onclick="navigateTo('pemberitahuan')" class="text-xs font-semibold text-skybrand-500 hover:underline">Lihat Semua &rarr;</button>
+                            </div>
+                            <div id="home-announcements-list" class="space-y-3">
+                                <!-- Diisi otomatis via JS -->
                             </div>
                         </div>
 
-                        <!-- Sorotan Berita Terbaru (7 kolom) -->
-                        <div class="xl:col-span-7 bg-white rounded-3xl p-6 shadow-xs border border-slate-200/80">
+                        <!-- Sorotan Berita Terbaru -->
+                        <div class="bg-white rounded-3xl p-6 shadow-xs border border-slate-200/80">
                             <div class="flex items-center justify-between mb-5">
                                 <div class="flex items-center gap-2.5">
                                     <div class="w-9 h-9 rounded-xl bg-skybrand-100 text-skybrand-500 flex items-center justify-center">
@@ -323,7 +321,7 @@
                                 </div>
                                 <button onclick="navigateTo('berita')" class="text-xs font-semibold text-skybrand-500 hover:underline">Semua Berita &rarr;</button>
                             </div>
-                            <div id="home-news-list" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div id="home-news-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                                 <!-- Diisi otomatis via JS -->
                             </div>
                         </div>
@@ -1251,25 +1249,25 @@
                 </div>
             `).join('');
 
-            // Pemberitahuan di Beranda (Max 3)
+            // Pemberitahuan di Beranda (Max 3, tampil penuh tanpa terpotong)
             document.getElementById('home-announcements-list').innerHTML = schoolData.announcements.slice(0, 3).map(ann => `
-                <div class="p-3.5 rounded-2xl bg-slate-50 hover:bg-skybrand-100/40 border border-slate-200/70 transition">
-                    <div class="flex items-center justify-between gap-2 mb-1">
-                        <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-md ${ann.priority === 'Penting' ? 'bg-rose-100 text-rose-700' : 'bg-amber-100 text-amber-800'}">${ann.priority}</span>
+                <div class="p-4 rounded-2xl bg-slate-50 hover:bg-skybrand-100/40 border border-slate-200/70 transition">
+                    <div class="flex items-center justify-between gap-2 mb-1.5">
+                        <span class="text-[10px] font-bold uppercase px-2.5 py-0.5 rounded-md ${ann.priority === 'Penting' ? 'bg-rose-100 text-rose-700' : 'bg-amber-100 text-amber-800'}">${ann.priority}</span>
                         <span class="text-[11px] text-slate-400">${ann.date}</span>
                     </div>
-                    <h3 class="font-bold text-sm text-slate-900 line-clamp-1">${ann.title}</h3>
-                    <p class="text-xs text-slate-600 line-clamp-2 mt-1">${ann.content}</p>
+                    <h3 class="font-bold text-sm sm:text-base text-slate-900">${ann.title}</h3>
+                    <p class="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed whitespace-pre-line">${ann.content}</p>
                     ${ann.driveLink ? `
-                        <a href="${ann.driveLink}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-[11px] font-bold text-skybrand-500 hover:underline mt-2">
+                        <a href="${ann.driveLink}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs font-bold text-skybrand-500 hover:underline mt-2.5">
                             <i class="fa-brands fa-google-drive"></i> Buka Lampiran Google Drive
                         </a>
                     ` : ''}
                 </div>
             `).join('');
 
-            // Berita Terbaru di Beranda (Max 2)
-            document.getElementById('home-news-list').innerHTML = schoolData.news.slice(0, 2).map(n => {
+            // Berita Terbaru di Beranda (Max 3)
+            document.getElementById('home-news-list').innerHTML = schoolData.news.slice(0, 3).map(n => {
                 const imgUrl = normalizeImageUrl(n.image);
                 return `
                 <article onclick="openNewsDetail(${n.id})" class="group cursor-pointer rounded-2xl border border-slate-200/80 overflow-hidden hover:shadow-md transition flex flex-col justify-between bg-slate-50/50">
