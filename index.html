@@ -70,9 +70,9 @@
             from { opacity: 0; transform: translateY(8px); }
             to { opacity: 1; transform: translateY(0); }
         }
-        /* Efek overlay gelap hero */
+        /* Efek overlay gelap hero (fokus di sisi kiri agar sisi kanan foto tetap tajam & cerah) */
         .hero-overlay {
-            background: linear-gradient(90deg, rgba(5, 20, 40, 0.88) 0%, rgba(10, 37, 64, 0.68) 55%, rgba(5, 20, 40, 0.45) 100%);
+            background: linear-gradient(90deg, rgba(5, 20, 40, 0.85) 0%, rgba(10, 37, 64, 0.50) 48%, rgba(5, 20, 40, 0.15) 100%);
         }
     </style>
 </head>
@@ -169,7 +169,7 @@
              src="https://images.unsplash.com/photo-1580582932707-520aed937b7b?auto=format&fit=crop&w=1920&q=80" 
              onerror="this.onerror=null; this.src='https://placehold.co/1920x900/051428/1e3a8a?text=SD+Negeri+Kapuk+01';" 
              alt="Gedung SD Negeri Kapuk 01" 
-             class="absolute inset-0 w-full h-full object-cover object-center transition-all duration-700 scale-105">
+             class="absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-700">
         
         <!-- Overlay Gelap Elegan -->
         <div class="absolute inset-0 hero-overlay"></div>
