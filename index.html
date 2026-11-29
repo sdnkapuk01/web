@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -9,10 +9,10 @@
     <link rel="apple-touch-icon" href="logo-sdnkapuk01.png">
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Inter -->
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
     <!-- Font Awesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     
@@ -22,6 +22,7 @@
                 extend: {
                     fontFamily: {
                         sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
                     },
                     colors: {
                         navy: {
@@ -29,6 +30,11 @@
                             900: '#0a2540',
                             800: '#103763',
                             700: '#184e8a',
+                        },
+                        brandgreen: {
+                            500: '#10b981',
+                            400: '#22c55e',
+                            600: '#059669',
                         },
                         skybrand: {
                             500: '#2b86d6',
@@ -41,13 +47,6 @@
         }
     </script>
     <style>
-        /* Gradasi kustom dari Biru Navy ke Biru Muda */
-        .bg-sidebar-gradient {
-            background: linear-gradient(180deg, #051428 0%, #0a2540 35%, #164b87 72%, #2b86d6 100%);
-        }
-        .bg-banner-gradient {
-            background: linear-gradient(125deg, #051428 0%, #0d2f57 42%, #1b5ea8 76%, #3698eb 100%);
-        }
         /* Custom scrollbar lembut */
         ::-webkit-scrollbar {
             width: 6px;
@@ -63,273 +62,248 @@
         ::-webkit-scrollbar-thumb:hover {
             background: #94a3b8;
         }
-        /* Animasi transisi konten */
+        /* Animasi transisi halaman */
         .fade-in {
-            animation: fadeIn 0.25s ease-out forwards;
+            animation: fadeIn 0.3s ease-out forwards;
         }
         @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(6px); }
+            from { opacity: 0; transform: translateY(8px); }
             to { opacity: 1; transform: translateY(0); }
+        }
+        /* Efek overlay gelap hero */
+        .hero-overlay {
+            background: linear-gradient(90deg, rgba(5, 20, 40, 0.88) 0%, rgba(10, 37, 64, 0.68) 55%, rgba(5, 20, 40, 0.45) 100%);
         }
     </style>
 </head>
 <body class="bg-slate-50 text-slate-800 font-sans antialiased overflow-x-hidden">
 
-    <!-- Container Utama Layar Penuh (2 Kolom pada Desktop) -->
-    <div class="min-h-screen w-full flex flex-col lg:flex-row">
-
-        <!-- Header Mobile (Hanya tampil di layar kecil/tablet) -->
-        <header class="lg:hidden bg-sidebar-gradient text-white px-4 py-3 flex items-center justify-between sticky top-0 z-40 shadow-md">
-            <div class="flex items-center gap-3">
-                <div class="w-10 h-10 rounded-xl bg-white p-1 flex items-center justify-center shadow-sm overflow-hidden shrink-0">
+    <!-- =========================================================
+         TOP NAVBAR TRANSPARAN / GLASSMORPHISM (GAYA SMARTSCHOOL)
+         ========================================================= -->
+    <header id="top-navbar" class="fixed top-0 left-0 right-0 z-40 transition-all duration-300 bg-navy-950/65 backdrop-blur-md border-b border-white/10 text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+            
+            <!-- Kiri: Logo & Nama Sekolah -->
+            <button onclick="navigateTo('beranda')" class="flex items-center gap-3 text-left group focus:outline-none shrink-0">
+                <div class="w-10 h-10 rounded-xl bg-white p-1 flex items-center justify-center shadow-md shrink-0 overflow-hidden group-hover:scale-105 transition">
                     <img src="https://drive.google.com/thumbnail?id=15GIdBj1TLGum-FOulqeEAq8-3QtqXY3k&sz=w400" 
                          onerror="this.onerror=null; this.src='https://placehold.co/120x120/ffffff/0a2540?text=SDN+01';" 
                          alt="Logo SDN Kapuk 01" 
                          class="w-full h-full object-contain">
                 </div>
-                <div class="leading-tight">
-                    <span class="block text-[10px] uppercase tracking-wider text-sky-200 font-medium">Portal Resmi</span>
-                    <h1 class="font-bold text-sm tracking-tight leading-snug">SD Negeri Kapuk 01</h1>
-                    <span class="block text-[10px] text-sky-100/90 font-medium">NPSN: 20105286</span>
-                </div>
-            </div>
-            <button id="mobile-menu-btn" onclick="toggleMobileSidebar()" class="p-2.5 rounded-xl bg-white/10 hover:bg-white/20 active:scale-95 transition" aria-label="Buka Menu">
-                <i class="fa-solid fa-bars text-lg"></i>
+                <span class="font-display font-extrabold text-sm sm:text-base tracking-tight text-white uppercase whitespace-nowrap">
+                    SD Negeri Kapuk 01
+                </span>
             </button>
-        </header>
 
-        <!-- Backdrop Mobile Sidebar -->
-        <div id="sidebar-backdrop" onclick="toggleMobileSidebar()" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-40 hidden lg:hidden transition-opacity"></div>
+            <!-- Tengah: Menu Navigasi Horizontal Desktop (1 Baris) -->
+            <nav class="hidden lg:flex items-center gap-1 xl:gap-2 whitespace-nowrap" id="desktop-nav">
+                <button onclick="navigateTo('beranda')" data-target="beranda" class="nav-btn px-3 py-2 rounded-full text-sm font-bold text-emerald-400 transition whitespace-nowrap">
+                    Beranda
+                </button>
+                <button onclick="navigateTo('profil')" data-target="profil" class="nav-btn px-3 py-2 rounded-full text-sm font-medium text-white/90 hover:text-emerald-400 transition flex items-center gap-1 whitespace-nowrap">
+                    <span>Profil</span>
+                    <i class="fa-solid fa-chevron-down text-[10px] opacity-70"></i>
+                </button>
+                <button onclick="navigateTo('berita')" data-target="berita" class="nav-btn px-3 py-2 rounded-full text-sm font-medium text-white/90 hover:text-emerald-400 transition flex items-center gap-1.5 whitespace-nowrap">
+                    <span>Berita Sekolah</span>
+                    <span id="badge-berita" class="text-[10px] bg-white/15 text-white px-2 py-0.5 rounded-full font-bold">3</span>
+                </button>
+                <button onclick="navigateTo('pemberitahuan')" data-target="pemberitahuan" class="nav-btn px-3 py-2 rounded-full text-sm font-medium text-white/90 hover:text-emerald-400 transition flex items-center gap-1.5 whitespace-nowrap">
+                    <span>Pemberitahuan</span>
+                    <span id="badge-pengumuman" class="text-[10px] bg-amber-400 text-navy-950 px-2 py-0.5 rounded-full font-extrabold">2</span>
+                </button>
+                <button onclick="navigateTo('dokumentasi')" data-target="dokumentasi" class="nav-btn px-3 py-2 rounded-full text-sm font-medium text-white/90 hover:text-emerald-400 transition flex items-center gap-1 whitespace-nowrap">
+                    <span>Galeri</span>
+                    <i class="fa-solid fa-chevron-down text-[10px] opacity-70"></i>
+                </button>
+                <a href="#footer-kontak" class="px-3 py-2 rounded-full text-sm font-medium text-white/90 hover:text-emerald-400 transition whitespace-nowrap">
+                    Hubungi Kami
+                </a>
+            </nav>
 
-        <!-- =========================================================
-             KOLOM KIRI (LEBIH KECIL): PINTASAN MENU & PANEL ADMIN
-             ========================================================= -->
-        <aside id="left-sidebar" class="fixed lg:sticky top-0 left-0 z-50 h-screen w-72 lg:w-64 xl:w-72 shrink-0 bg-sidebar-gradient text-white flex flex-col justify-between shadow-2xl transform -translate-x-full lg:translate-x-0 transition-transform duration-300 ease-in-out overflow-y-auto">
-            
-            <!-- Bagian Atas Sidebar: Identitas Singkat & Menu Pintasan -->
-            <div class="p-5">
-                <!-- Identitas Sekolah di Kiri Atas (Logo proporsional sejajar 3 baris label judul) -->
-                <div class="flex items-center gap-3 pb-5 border-b border-white/15">
-                    <div class="w-11 h-11 rounded-xl bg-white p-1 flex items-center justify-center shadow-md shrink-0 overflow-hidden">
-                        <img src="https://drive.google.com/thumbnail?id=15GIdBj1TLGum-FOulqeEAq8-3QtqXY3k&sz=w400" 
-                             onerror="this.onerror=null; this.src='https://placehold.co/120x120/ffffff/0a2540?text=SDN+01';" 
-                             alt="Logo SDN Kapuk 01" 
-                             class="w-full h-full object-contain">
-                    </div>
-                    <div class="min-w-0 flex flex-col justify-center leading-[1.2]">
-                        <span class="text-[10px] font-semibold uppercase tracking-widest text-sky-200 truncate">Portal Resmi</span>
-                        <h2 class="font-extrabold text-[15px] tracking-tight text-white truncate my-0.5">SDN KAPUK 01</h2>
-                        <span class="text-[11px] font-medium text-sky-100/90 truncate">NPSN: 20105286</span>
-                    </div>
-                    <button onclick="toggleMobileSidebar()" class="lg:hidden ml-auto text-sky-200 hover:text-white p-1.5">
-                        <i class="fa-solid fa-xmark text-lg"></i>
-                    </button>
-                </div>
+            <!-- Kanan: Tombol Ganti PIN & Tombol Login Pill Hijau -->
+            <div class="flex items-center gap-2.5 shrink-0">
+                <!-- Tombol Ganti PIN (Muncul saat Admin Aktif) -->
+                <button id="change-pin-btn" onclick="openChangePinModal()" class="hidden p-2.5 rounded-full bg-white/10 hover:bg-white/20 text-white text-xs transition" title="Ganti PIN Admin">
+                    <i class="fa-solid fa-key"></i>
+                </button>
 
-                <!-- Label Pintasan -->
-                <div class="mt-5 mb-2.5 px-3 flex items-center justify-between">
-                    <span class="text-[11px] font-bold uppercase tracking-wider text-sky-200/80">Pintasan Menu</span>
-                </div>
+                <!-- Tombol Login / Mode Admin Pill Hijau -->
+                <button id="toggle-admin-btn" onclick="handleAdminButtonClick()" class="px-4 sm:px-5 py-2.5 rounded-full bg-brandgreen-500 hover:bg-brandgreen-600 text-white text-xs sm:text-sm font-bold shadow-lg shadow-emerald-500/25 active:scale-95 transition flex items-center gap-2 whitespace-nowrap">
+                    <span>Login</span>
+                    <i class="fa-solid fa-arrow-right text-xs"></i>
+                </button>
 
-                <!-- Navigasi Menu Utama (Struktur rata kiri sejajar konsisten) -->
-                <nav class="space-y-1.5" id="sidebar-nav">
-                    <button onclick="navigateTo('beranda')" data-target="beranda" class="nav-btn w-full flex items-center justify-between px-3.5 py-3 rounded-xl text-sm font-medium transition-all bg-white text-navy-900 shadow-md">
-                        <div class="flex items-center gap-3.5">
-                            <i class="fa-solid fa-house w-5 text-center"></i>
-                            <span>Beranda</span>
-                        </div>
-                    </button>
-
-                    <button onclick="navigateTo('profil')" data-target="profil" class="nav-btn w-full flex items-center justify-between px-3.5 py-3 rounded-xl text-sm font-medium text-sky-100 hover:bg-white/15 hover:text-white transition-all">
-                        <div class="flex items-center gap-3.5">
-                            <i class="fa-solid fa-school w-5 text-center"></i>
-                            <span>Profil</span>
-                        </div>
-                    </button>
-
-                    <button onclick="navigateTo('berita')" data-target="berita" class="nav-btn w-full flex items-center justify-between px-3.5 py-3 rounded-xl text-sm font-medium text-sky-100 hover:bg-white/15 hover:text-white transition-all">
-                        <div class="flex items-center gap-3.5">
-                            <i class="fa-solid fa-newspaper w-5 text-center"></i>
-                            <span>Berita Terbaru</span>
-                        </div>
-                        <span id="badge-berita" class="text-[11px] bg-sky-400/30 text-white px-2 py-0.5 rounded-full font-semibold">3</span>
-                    </button>
-
-                    <button onclick="navigateTo('pemberitahuan')" data-target="pemberitahuan" class="nav-btn w-full flex items-center justify-between px-3.5 py-3 rounded-xl text-sm font-medium text-sky-100 hover:bg-white/15 hover:text-white transition-all">
-                        <div class="flex items-center gap-3.5">
-                            <i class="fa-solid fa-bullhorn w-5 text-center"></i>
-                            <span>Pemberitahuan</span>
-                        </div>
-                        <span id="badge-pengumuman" class="text-[11px] bg-amber-400 text-navy-950 px-2 py-0.5 rounded-full font-bold">2</span>
-                    </button>
-
-                    <button onclick="navigateTo('dokumentasi')" data-target="dokumentasi" class="nav-btn w-full flex items-center justify-between px-3.5 py-3 rounded-xl text-sm font-medium text-sky-100 hover:bg-white/15 hover:text-white transition-all">
-                        <div class="flex items-center gap-3.5">
-                            <i class="fa-solid fa-images w-5 text-center"></i>
-                            <span>Dokumentasi</span>
-                        </div>
-                    </button>
-                </nav>
+                <!-- Tombol Menu Mobile -->
+                <button onclick="toggleMobileMenu()" class="lg:hidden p-2.5 rounded-full bg-white/10 hover:bg-white/20 text-white transition" aria-label="Menu">
+                    <i class="fa-solid fa-bars text-base"></i>
+                </button>
             </div>
+        </div>
 
-            <!-- Bagian Bawah Sidebar: Panel Mode Admin / Guru & Status Cloud -->
-            <div class="p-5 border-t border-white/15 space-y-2.5">
-                <div class="bg-navy-950/35 backdrop-blur-xs rounded-2xl p-3.5 border border-white/15">
-                    <div class="flex items-center gap-2.5 mb-2">
-                        <div id="admin-status-dot" class="w-2.5 h-2.5 rounded-full bg-slate-300"></div>
-                        <span id="admin-status-text" class="text-xs font-semibold text-sky-100">Mode Pengunjung</span>
-                    </div>
-                    <p class="text-[11px] text-sky-100/80 mb-3 leading-relaxed">
-                        Khusus Admin / Guru bertugas untuk memperbarui konten web sekolah.
-                    </p>
-                    <button id="toggle-admin-btn" onclick="handleAdminButtonClick()" class="w-full py-2.5 px-3 rounded-xl bg-white text-navy-900 hover:bg-sky-50 text-xs font-bold shadow-sm transition flex items-center justify-center gap-2">
-                        <i class="fa-solid fa-lock"></i>
-                        <span>Masuk Mode Admin</span>
-                    </button>
-                    <button id="change-pin-btn" onclick="openChangePinModal()" class="hidden w-full mt-2 py-2 px-3 rounded-xl bg-white/15 hover:bg-white/25 text-white text-[11px] font-semibold transition flex items-center justify-center gap-1.5">
-                        <i class="fa-solid fa-key"></i>
-                        <span>Ganti PIN Admin</span>
-                    </button>
-                </div>
+        <!-- Dropdown Menu Mobile -->
+        <div id="mobile-nav-drawer" class="hidden lg:hidden bg-navy-950/95 backdrop-blur-xl border-t border-white/10 px-4 pt-3 pb-5 space-y-1.5">
+            <button onclick="navigateTo('beranda')" class="w-full text-left px-4 py-2.5 rounded-xl text-sm font-bold text-emerald-400 bg-white/5">Beranda</button>
+            <button onclick="navigateTo('profil')" class="w-full text-left px-4 py-2.5 rounded-xl text-sm font-medium text-white hover:bg-white/10">Profil Sekolah</button>
+            <button onclick="navigateTo('berita')" class="w-full text-left px-4 py-2.5 rounded-xl text-sm font-medium text-white hover:bg-white/10 flex items-center justify-between">
+                <span>Berita Sekolah</span>
+                <span id="badge-berita-mobile" class="text-xs bg-white/15 px-2 py-0.5 rounded-full">3</span>
+            </button>
+            <button onclick="navigateTo('pemberitahuan')" class="w-full text-left px-4 py-2.5 rounded-xl text-sm font-medium text-white hover:bg-white/10 flex items-center justify-between">
+                <span>Pemberitahuan</span>
+                <span id="badge-pengumuman-mobile" class="text-xs bg-amber-400 text-navy-950 font-bold px-2 py-0.5 rounded-full">2</span>
+            </button>
+            <button onclick="navigateTo('dokumentasi')" class="w-full text-left px-4 py-2.5 rounded-xl text-sm font-medium text-white hover:bg-white/10">Galeri & Dokumentasi</button>
+            <a href="#footer-kontak" onclick="toggleMobileMenu()" class="block w-full text-left px-4 py-2.5 rounded-xl text-sm font-medium text-white hover:bg-white/10">Hubungi Kami</a>
+        </div>
+    </header>
 
-                <!-- Status Penyimpanan Cloud Permanen (Di Kiri Paling Bawah) -->
-                <div id="cloud-sync-badge" class="w-full flex items-center justify-center gap-2 text-[11px] font-semibold px-3 py-2 rounded-xl bg-navy-950/35 text-sky-100 border border-white/15">
-                    <i class="fa-solid fa-cloud-arrow-up animate-pulse text-sky-300"></i>
-                    <span>Menghubungkan Cloud...</span>
-                </div>
-            </div>
-        </aside>
+    <!-- =========================================================
+         HERO SECTION FULL-WIDTH DENGAN SLIDER / CAROUSEL MODERN
+         ========================================================= -->
+    <section id="hero-section" class="relative w-full min-h-[560px] lg:min-h-[650px] flex items-center pt-20 overflow-hidden bg-navy-950 text-white">
+        <!-- Background Image Slider -->
+        <img id="hero-bg-img" 
+             src="https://images.unsplash.com/photo-1580582932707-520aed937b7b?auto=format&fit=crop&w=1920&q=80" 
+             onerror="this.onerror=null; this.src='https://placehold.co/1920x900/051428/1e3a8a?text=SD+Negeri+Kapuk+01';" 
+             alt="Gedung SD Negeri Kapuk 01" 
+             class="absolute inset-0 w-full h-full object-cover object-center transition-all duration-700 scale-105">
+        
+        <!-- Overlay Gelap Elegan -->
+        <div class="absolute inset-0 hero-overlay"></div>
 
-        <!-- =========================================================
-             KOLOM KANAN (UTAMA): BANNER, KONTEN DINAMIS, & FOOTER
-             ========================================================= -->
-        <div class="flex-1 flex flex-col min-w-0 min-h-screen">
-            
-            <!-- Area Konten Utama -->
-            <main class="flex-1 p-4 sm:p-6 lg:p-8 max-w-7xl w-full mx-auto space-y-8">
+        <!-- Konten Utama Hero -->
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 w-full">
+            <div class="max-w-3xl space-y-6">
                 
-                <!-- BANNER SELAMAT DATANG DENGAN LOGO SEKOLAH -->
-                <section class="relative overflow-hidden rounded-3xl bg-banner-gradient text-white shadow-xl border border-sky-400/20">
-                    <!-- Elemen Dekoratif Abstrak -->
-                    <div class="absolute -right-12 -top-12 w-64 h-64 rounded-full bg-white/10 blur-2xl pointer-events-none"></div>
-                    <div class="absolute right-1/4 -bottom-16 w-48 h-48 rounded-full bg-sky-300/20 blur-xl pointer-events-none"></div>
-                    
-                    <!-- Lencana Tanggal di Pojok Kanan Atas Banner -->
-                    <div class="relative z-20 flex justify-center md:justify-end px-6 pt-5 sm:px-8 sm:pt-6 md:pb-0">
-                        <div class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-navy-950/40 backdrop-blur-xs text-sky-100 text-xs font-medium border border-white/15 shadow-xs">
-                            <i class="fa-regular fa-calendar text-sky-300"></i>
-                            <span id="current-date"></span>
-                        </div>
-                    </div>
-
-                    <div class="relative z-10 px-6 pb-6 pt-4 sm:px-8 sm:pb-8 sm:pt-4 lg:px-10 lg:pb-10 lg:pt-3 flex flex-col md:flex-row items-center gap-6 lg:gap-8">
-                        <!-- Logo Sekolah Utama di Banner -->
-                        <div class="shrink-0">
-                            <div class="w-24 h-24 sm:w-28 sm:h-28 lg:w-32 lg:h-32 rounded-3xl bg-white p-2 shadow-2xl ring-4 ring-white/25 flex items-center justify-center overflow-hidden">
-                                <img src="https://drive.google.com/thumbnail?id=1AqUjQPVzY1SwcA4k0oKfR8osLWLeSNE4&sz=w600" 
-                                     onerror="this.onerror=null; this.src='https://placehold.co/240x240/ffffff/0a2540?text=LOGO+SDN+KAPUK+01';" 
-                                     alt="Logo SD Negeri Kapuk 01" 
-                                     class="w-full h-full object-contain">
-                            </div>
-                        </div>
-
-                        <!-- Teks Sambutan Dinamis -->
-                        <div class="flex-1 text-center md:text-left">
-                            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 backdrop-blur-xs text-sky-100 text-xs font-semibold mb-3">
-                                <i class="fa-solid fa-sparkles text-amber-300"></i>
-                                <span>Selamat Datang di Website Resmi</span>
-                            </div>
-                            <h1 id="banner-title" class="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-white mb-2">
-                                SD Negeri Kapuk 01
-                            </h1>
-                            <p id="banner-subtitle" class="text-sm sm:text-base text-sky-100 max-w-2xl leading-relaxed mb-5">
-                                Mewujudkan peserta didik yang berakhlak mulia, cerdas, terampil, kreatif, dan berwawasan global di lingkungan belajar yang ramah anak.
-                            </p>
-                            <!-- Tombol Aksi Cepat di Bawah Banner -->
-                            <div class="flex flex-wrap items-center justify-center md:justify-start gap-3 text-xs sm:text-sm">
-                                <button onclick="navigateTo('profil')" class="px-5 py-2.5 rounded-xl bg-white text-navy-900 hover:bg-sky-50 font-bold shadow-lg hover:shadow-xl active:scale-95 transition flex items-center gap-2">
-                                    <i class="fa-solid fa-school text-skybrand-500"></i>
-                                    <span>Profil Sekolah</span>
-                                </button>
-                                <button onclick="navigateTo('pemberitahuan')" class="px-5 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 text-white border border-white/25 backdrop-blur-xs font-semibold shadow-md active:scale-95 transition flex items-center gap-2">
-                                    <i class="fa-solid fa-bullhorn text-amber-300"></i>
-                                    <span>Cek Pengumuman</span>
-                                </button>
-                                <!-- Tombol Edit Banner (Hanya muncul saat Mode Admin aktif) -->
-                                <button onclick="openEditBannerModal()" class="admin-only-control hidden px-4 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-navy-950 font-bold shadow-md transition flex items-center gap-2">
-                                    <i class="fa-solid fa-pen-to-square"></i>
-                                    <span>Edit Sambutan</span>
-                                </button>
-                            </div>
-                        </div>
-                    </div>
-                </section>
-
-                <!-- Bar Kontrol Sinkronisasi GAS (Hanya muncul saat Mode Admin aktif) -->
-                <div class="admin-only-control hidden flex flex-wrap items-center justify-between gap-3 bg-white px-4 py-3 rounded-2xl border border-slate-200/80 shadow-xs">
-                    <div class="flex items-center gap-2 text-xs text-slate-600">
-                        <i class="fa-solid fa-table text-emerald-600"></i>
-                        <span>Sumber Statistik: <strong id="gas-status-label" class="text-slate-800">Input Manual</strong></span>
-                    </div>
-                    <div class="flex items-center gap-2">
-                        <button onclick="syncStatsFromGas(true)" id="btn-refresh-gas" class="hidden px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition flex items-center gap-1.5">
-                            <i class="fa-solid fa-arrows-rotate"></i>
-                            <span>Refresh Data</span>
-                        </button>
-                        <button onclick="openGasConfigModal()" class="px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition flex items-center gap-1.5 shadow-xs">
-                            <i class="fa-solid fa-link"></i>
-                            <span>Hubungkan URL GAS</span>
-                        </button>
-                    </div>
+                <!-- Lencana Tanggal & Status -->
+                <div class="inline-flex flex-wrap items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/15 text-xs text-slate-200">
+                    <span class="w-2 h-2 rounded-full bg-brandgreen-400 animate-pulse"></span>
+                    <span class="font-semibold text-white">Selamat Datang di Website Resmi</span>
+                    <span class="opacity-40">|</span>
+                    <i class="fa-regular fa-calendar text-emerald-400"></i>
+                    <span id="current-date"></span>
                 </div>
 
-                <!-- Kartu Statistik Singkat (Lebar Penuh 4 Kolom di Bawah Banner) -->
-                <div class="grid grid-cols-2 lg:grid-cols-4 gap-4" id="stats-grid">
-                    <!-- Diisi otomatis via JavaScript -->
+                <!-- Judul Hero Tebal dengan Aksen Kotak Hijau -->
+                <h1 class="font-display text-3xl sm:text-5xl lg:text-[54px] font-extrabold tracking-tight leading-[1.12] text-white">
+                    <span id="banner-title">SD Negeri Kapuk 01</span>
+                    <span class="inline-block w-3.5 h-3.5 sm:w-4 sm:h-4 bg-brandgreen-500 ml-1 align-baseline rounded-xs"></span>
+                </h1>
+
+                <!-- Subjudul / Sambutan -->
+                <p id="banner-subtitle" class="text-sm sm:text-base lg:text-lg text-slate-200/95 max-w-2xl leading-relaxed font-normal">
+                    Mewujudkan peserta didik yang berakhlak mulia, cerdas, terampil, kreatif, dan berwawasan global di lingkungan belajar yang ramah anak.
+                </p>
+
+                <!-- Tombol Aksi Pill-Shaped (Gaya SmartSchool) -->
+                <div class="flex flex-wrap items-center gap-3.5 pt-2">
+                    <button onclick="navigateTo('profil')" class="px-6 py-3.5 rounded-full bg-brandgreen-500 hover:bg-brandgreen-600 text-white text-xs sm:text-sm font-bold shadow-xl shadow-emerald-500/25 active:scale-95 transition flex items-center gap-2.5">
+                        <span>Profil Sekolah</span>
+                        <i class="fa-solid fa-arrow-right text-xs"></i>
+                    </button>
+
+                    <button onclick="navigateTo('pemberitahuan')" class="px-6 py-3.5 rounded-full bg-white/10 hover:bg-white/20 text-white border border-white/30 backdrop-blur-md text-xs sm:text-sm font-semibold active:scale-95 transition flex items-center gap-2">
+                        <span>Cek Pengumuman</span>
+                        <i class="fa-solid fa-arrow-up-right-from-square text-xs opacity-80"></i>
+                    </button>
+
+                    <!-- Tombol Edit Banner (Hanya muncul saat Mode Admin aktif) -->
+                    <button onclick="openEditBannerModal()" class="admin-only-control hidden px-5 py-3.5 rounded-full bg-amber-400 hover:bg-amber-300 text-navy-950 text-xs sm:text-sm font-bold shadow-lg transition flex items-center gap-2">
+                        <i class="fa-solid fa-pen-to-square"></i>
+                        <span>Edit Sambutan & Foto Hero</span>
+                    </button>
                 </div>
+            </div>
+        </div>
 
-                <!-- Grid 2 Kolom di Bawah Kartu Statistik: Kolom Utama (Kiri) & Kolom Riwayat Ringkas (Kanan) -->
-                <div class="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
+        <!-- Indikator Slide di Bawah Tengah -->
+        <div class="absolute bottom-6 left-1/2 -translate-x-1/2 z-20 flex items-center gap-2" id="hero-dots">
+            <button onclick="setHeroSlide(0)" class="hero-dot w-7 h-2 rounded-full bg-brandgreen-500 transition-all" aria-label="Slide 1"></button>
+            <button onclick="setHeroSlide(1)" class="hero-dot w-2 h-2 rounded-full bg-white/40 hover:bg-white/70 transition-all" aria-label="Slide 2"></button>
+            <button onclick="setHeroSlide(2)" class="hero-dot w-2 h-2 rounded-full bg-white/40 hover:bg-white/70 transition-all" aria-label="Slide 3"></button>
+        </div>
 
-                    <!-- Kolom Utama Halaman Dinamis (8 dari 12 kolom pada layar XL) -->
-                    <div class="xl:col-span-8 min-w-0 space-y-8">
+        <!-- Tombol Navigasi Panah Kiri/Kanan di Pojok Kanan Bawah -->
+        <div class="hidden sm:flex items-center gap-2.5 absolute bottom-6 right-8 z-20">
+            <button onclick="prevHeroSlide()" class="w-10 h-10 rounded-full bg-white/10 hover:bg-white/25 border border-white/20 backdrop-blur-md text-white flex items-center justify-center transition" aria-label="Slide Sebelumnya">
+                <i class="fa-solid fa-chevron-left text-xs"></i>
+            </button>
+            <button onclick="nextHeroSlide()" class="w-10 h-10 rounded-full bg-white/10 hover:bg-white/25 border border-white/20 backdrop-blur-md text-white flex items-center justify-center transition" aria-label="Slide Berikutnya">
+                <i class="fa-solid fa-chevron-right text-xs"></i>
+            </button>
+        </div>
+    </section>
+
+    <!-- =========================================================
+         AREA KONTEN UTAMA (STATISTIK, HALAMAN DINAMIS & RIWAYAT)
+         ========================================================= -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-8 relative z-20 space-y-8 pb-12">
+
+        <!-- Bar Kontrol Sinkronisasi GAS (Hanya muncul saat Mode Admin aktif) -->
+        <div class="admin-only-control hidden flex flex-wrap items-center justify-between gap-3 bg-white px-5 py-3.5 rounded-2xl border border-slate-200 shadow-lg">
+            <div class="flex items-center gap-2.5 text-xs text-slate-600">
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                <span>Mode Admin Aktif &bull; Sumber Statistik: <strong id="gas-status-label" class="text-slate-800">Input Manual</strong></span>
+            </div>
+            <div class="flex items-center gap-2">
+                <button onclick="syncStatsFromGas(true)" id="btn-refresh-gas" class="hidden px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition flex items-center gap-1.5">
+                    <i class="fa-solid fa-arrows-rotate"></i>
+                    <span>Refresh Data</span>
+                </button>
+                <button onclick="openGasConfigModal()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition flex items-center gap-1.5 shadow-xs">
+                    <i class="fa-solid fa-link"></i>
+                    <span>Hubungkan URL GAS</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Kartu Statistik Singkat (Mengambang Rapi di Bawah Hero) -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4" id="stats-grid">
+            <!-- Diisi otomatis via JavaScript -->
+        </div>
+
+        <!-- Grid 2 Kolom di Bawah Kartu Statistik: Kolom Utama (Kiri) & Kolom Riwayat Ringkas (Kanan) -->
+        <div class="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
+
+            <!-- Kolom Utama Halaman Dinamis (8 dari 12 kolom pada layar XL) -->
+            <div class="xl:col-span-8 min-w-0 space-y-8">
 
                 <!-- =====================================================
                      HALAMAN 1: BERANDA (Ringkasan Pengumuman, Berita & Dokumentasi)
                      ===================================================== -->
                 <div id="view-beranda" class="page-view space-y-8 fade-in">
-                    <!-- Grid Konten Beranda: Pemberitahuan Penting (Lebar Penuh) & Berita Terbaru -->
-                    <div class="space-y-6">
-                        <!-- Sorotan Pemberitahuan (Lebar penuh agar seluruh isi pengumuman terbaca utuh) -->
-                        <div class="bg-white rounded-3xl p-6 shadow-xs border border-slate-200/80">
-                            <div class="flex items-center justify-between mb-5">
-                                <div class="flex items-center gap-2.5">
-                                    <div class="w-9 h-9 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center">
-                                        <i class="fa-solid fa-bullhorn"></i>
-                                    </div>
-                                    <h2 class="font-bold text-lg text-slate-900">Pemberitahuan</h2>
+                    <!-- Sorotan Pemberitahuan (Lebar penuh agar seluruh isi pengumuman terbaca utuh) -->
+                    <div class="bg-white rounded-3xl p-6 shadow-xs border border-slate-200/80">
+                        <div class="flex items-center justify-between mb-5">
+                            <div class="flex items-center gap-2.5">
+                                <div class="w-9 h-9 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center">
+                                    <i class="fa-solid fa-bullhorn"></i>
                                 </div>
-                                <button onclick="navigateTo('pemberitahuan')" class="text-xs font-semibold text-skybrand-500 hover:underline">Lihat Semua &rarr;</button>
+                                <h2 class="font-display font-bold text-lg text-slate-900">Pemberitahuan</h2>
                             </div>
-                            <div id="home-announcements-list" class="space-y-3">
-                                <!-- Diisi otomatis via JS -->
-                            </div>
+                            <button onclick="navigateTo('pemberitahuan')" class="text-xs font-bold text-brandgreen-600 hover:underline">Lihat Semua &rarr;</button>
                         </div>
+                        <div id="home-announcements-list" class="space-y-3">
+                            <!-- Diisi otomatis via JS -->
+                        </div>
+                    </div>
 
-                        <!-- Sorotan Berita Terbaru -->
-                        <div class="bg-white rounded-3xl p-6 shadow-xs border border-slate-200/80">
-                            <div class="flex items-center justify-between mb-5">
-                                <div class="flex items-center gap-2.5">
-                                    <div class="w-9 h-9 rounded-xl bg-skybrand-100 text-skybrand-500 flex items-center justify-center">
-                                        <i class="fa-solid fa-newspaper"></i>
-                                    </div>
-                                    <h2 class="font-bold text-lg text-slate-900">Berita Terbaru</h2>
+                    <!-- Sorotan Berita Terbaru -->
+                    <div class="bg-white rounded-3xl p-6 shadow-xs border border-slate-200/80">
+                        <div class="flex items-center justify-between mb-5">
+                            <div class="flex items-center gap-2.5">
+                                <div class="w-9 h-9 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center">
+                                    <i class="fa-solid fa-newspaper"></i>
                                 </div>
-                                <button onclick="navigateTo('berita')" class="text-xs font-semibold text-skybrand-500 hover:underline">Semua Berita &rarr;</button>
+                                <h2 class="font-display font-bold text-lg text-slate-900">Berita Terbaru</h2>
                             </div>
-                            <div id="home-news-list" class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                                <!-- Diisi otomatis via JS -->
-                            </div>
+                            <button onclick="navigateTo('berita')" class="text-xs font-bold text-brandgreen-600 hover:underline">Semua Berita &rarr;</button>
+                        </div>
+                        <div id="home-news-list" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <!-- Diisi otomatis via JS -->
                         </div>
                     </div>
 
@@ -341,11 +315,11 @@
                                     <i class="fa-solid fa-camera-retro"></i>
                                 </div>
                                 <div>
-                                    <h2 class="font-bold text-lg text-slate-900">Dokumentasi Kegiatan</h2>
+                                    <h2 class="font-display font-bold text-lg text-slate-900">Dokumentasi Kegiatan</h2>
                                     <p class="text-xs text-slate-500">Momen belajar dan prestasi warga SD Negeri Kapuk 01</p>
                                 </div>
                             </div>
-                            <button onclick="navigateTo('dokumentasi')" class="text-xs font-semibold text-skybrand-500 hover:underline">Buka Galeri &rarr;</button>
+                            <button onclick="navigateTo('dokumentasi')" class="text-xs font-bold text-brandgreen-600 hover:underline">Buka Galeri &rarr;</button>
                         </div>
                         <div id="home-gallery-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                             <!-- Diisi otomatis via JS -->
@@ -360,8 +334,8 @@
                     <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-xs border border-slate-200/80">
                         <div class="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-slate-100">
                             <div>
-                                <span class="text-xs font-bold uppercase tracking-wider text-skybrand-500">Tentang Sekolah</span>
-                                <h2 class="text-2xl font-extrabold text-slate-900 mt-1">Profil SD Negeri Kapuk 01</h2>
+                                <span class="text-xs font-bold uppercase tracking-wider text-brandgreen-600">Tentang Sekolah</span>
+                                <h2 class="font-display text-2xl font-extrabold text-slate-900 mt-1">Profil SD Negeri Kapuk 01</h2>
                             </div>
                             <button onclick="openEditProfileModal()" class="admin-only-control hidden px-4 py-2.5 rounded-xl bg-navy-900 hover:bg-navy-800 text-white text-xs font-semibold shadow-sm transition flex items-center gap-2">
                                 <i class="fa-solid fa-pen"></i> Edit Profil & Visi Misi
@@ -386,22 +360,22 @@
                             <div class="lg:col-span-7 space-y-5">
                                 <div>
                                     <h3 class="font-bold text-navy-900 text-lg mb-2 flex items-center gap-2">
-                                        <i class="fa-solid fa-quote-left text-skybrand-500"></i>
+                                        <i class="fa-solid fa-quote-left text-brandgreen-500"></i>
                                         Sambutan & Gambaran Umum
                                     </h3>
                                     <p id="profile-description" class="text-sm text-slate-600 leading-relaxed whitespace-pre-line"></p>
                                 </div>
 
                                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
-                                    <div class="rounded-2xl bg-gradient-to-br from-navy-950 via-navy-800 to-skybrand-500 text-white p-5 shadow-md">
+                                    <div class="rounded-2xl bg-gradient-to-br from-navy-950 via-navy-800 to-emerald-600 text-white p-5 shadow-md">
                                         <h4 class="font-bold text-base mb-2 flex items-center gap-2">
-                                            <i class="fa-solid fa-eye text-sky-300"></i> Visi Sekolah
+                                            <i class="fa-solid fa-eye text-emerald-300"></i> Visi Sekolah
                                         </h4>
-                                        <p id="profile-visi" class="text-xs sm:text-sm text-sky-100 leading-relaxed"></p>
+                                        <p id="profile-visi" class="text-xs sm:text-sm text-slate-100 leading-relaxed"></p>
                                     </div>
-                                    <div class="rounded-2xl bg-skybrand-100/60 border border-sky-200 p-5">
+                                    <div class="rounded-2xl bg-emerald-50/70 border border-emerald-200 p-5">
                                         <h4 class="font-bold text-navy-900 text-base mb-2 flex items-center gap-2">
-                                            <i class="fa-solid fa-bullseye text-skybrand-500"></i> Misi Sekolah
+                                            <i class="fa-solid fa-bullseye text-brandgreen-600"></i> Misi Sekolah
                                         </h4>
                                         <ul id="profile-misi" class="text-xs sm:text-sm text-slate-700 space-y-1.5 list-disc pl-4"></ul>
                                     </div>
@@ -417,10 +391,10 @@
                 <div id="view-berita" class="page-view hidden space-y-6 fade-in">
                     <div class="flex flex-wrap items-center justify-between gap-4 bg-white p-6 rounded-3xl shadow-xs border border-slate-200/80">
                         <div>
-                            <span class="text-xs font-bold uppercase tracking-wider text-skybrand-500">Kabar Sekolah</span>
-                            <h2 class="text-2xl font-extrabold text-slate-900 mt-0.5">Berita Terbaru</h2>
+                            <span class="text-xs font-bold uppercase tracking-wider text-brandgreen-600">Kabar Sekolah</span>
+                            <h2 class="font-display text-2xl font-extrabold text-slate-900 mt-0.5">Berita Terbaru</h2>
                         </div>
-                        <button onclick="openAddNewsModal()" class="admin-only-control hidden px-4 py-2.5 rounded-xl bg-skybrand-500 hover:bg-navy-800 text-white text-xs font-bold shadow-md transition flex items-center gap-2">
+                        <button onclick="openAddNewsModal()" class="admin-only-control hidden px-4 py-2.5 rounded-xl bg-brandgreen-500 hover:bg-brandgreen-600 text-white text-xs font-bold shadow-md transition flex items-center gap-2">
                             <i class="fa-solid fa-plus"></i> Tambah Berita Baru
                         </button>
                     </div>
@@ -437,7 +411,7 @@
                     <div class="flex flex-wrap items-center justify-between gap-4 bg-white p-6 rounded-3xl shadow-xs border border-slate-200/80">
                         <div>
                             <span class="text-xs font-bold uppercase tracking-wider text-amber-600">Papan Informasi</span>
-                            <h2 class="text-2xl font-extrabold text-slate-900 mt-0.5">Pemberitahuan & Edaran Resmi</h2>
+                            <h2 class="font-display text-2xl font-extrabold text-slate-900 mt-0.5">Pemberitahuan & Edaran Resmi</h2>
                         </div>
                         <button onclick="openAddAnnouncementModal()" class="admin-only-control hidden px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold shadow-md transition flex items-center gap-2">
                             <i class="fa-solid fa-plus"></i> Buat Pemberitahuan
@@ -456,7 +430,7 @@
                     <div class="flex flex-wrap items-center justify-between gap-4 bg-white p-6 rounded-3xl shadow-xs border border-slate-200/80">
                         <div>
                             <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">Galeri Foto</span>
-                            <h2 class="text-2xl font-extrabold text-slate-900 mt-0.5">Dokumentasi Kegiatan Sekolah</h2>
+                            <h2 class="font-display text-2xl font-extrabold text-slate-900 mt-0.5">Dokumentasi Kegiatan Sekolah</h2>
                         </div>
                         <button onclick="openAddGalleryModal()" class="admin-only-control hidden px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-md transition flex items-center gap-2">
                             <i class="fa-solid fa-plus"></i> Tambah Dokumentasi
@@ -468,159 +442,157 @@
                     </div>
                 </div>
 
-                    </div> <!-- Akhir Kolom Utama (xl:col-span-8) -->
+            </div> <!-- Akhir Kolom Utama (xl:col-span-8) -->
 
-                    <!-- =====================================================
-                         KOLOM KANAN (4 dari 12 kolom): 5 RIWAYAT RINGKAS PEMBERITAHUAN & BERITA
-                         ===================================================== -->
-                    <aside class="xl:col-span-4 space-y-6">
-                        <!-- Widget 1: 5 Riwayat Ringkas Pemberitahuan Terbaru -->
-                        <div class="bg-white rounded-3xl p-5 shadow-xs border border-slate-200/80">
-                            <div class="flex items-center justify-between pb-3 mb-3.5 border-b border-slate-100">
-                                <div class="flex items-center gap-2">
-                                    <div class="w-8 h-8 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center text-xs shrink-0">
-                                        <i class="fa-solid fa-clock-rotate-left"></i>
-                                    </div>
-                                    <h3 class="font-bold text-sm text-slate-900">Riwayat Pemberitahuan Terbaru</h3>
-                                </div>
-                                <button onclick="navigateTo('pemberitahuan')" class="text-[11px] font-semibold text-skybrand-500 hover:underline shrink-0">Semua</button>
+            <!-- =====================================================
+                 KOLOM KANAN (4 dari 12 kolom): 5 RIWAYAT RINGKAS PEMBERITAHUAN & BERITA
+                 ===================================================== -->
+            <aside class="xl:col-span-4 space-y-6">
+                <!-- Widget 1: 5 Riwayat Ringkas Pemberitahuan Terbaru -->
+                <div class="bg-white rounded-3xl p-5 shadow-xs border border-slate-200/80">
+                    <div class="flex items-center justify-between pb-3 mb-3.5 border-b border-slate-100">
+                        <div class="flex items-center gap-2">
+                            <div class="w-8 h-8 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center text-xs shrink-0">
+                                <i class="fa-solid fa-clock-rotate-left"></i>
                             </div>
-                            <ul id="sidebar-recent-announcements" class="space-y-2.5">
-                                <!-- Diisi otomatis 5 item via JS -->
-                            </ul>
+                            <h3 class="font-display font-bold text-sm text-slate-900">Riwayat Pemberitahuan Terbaru</h3>
                         </div>
-
-                        <!-- Widget 2: 5 Riwayat Ringkas Berita Terbaru -->
-                        <div class="bg-white rounded-3xl p-5 shadow-xs border border-slate-200/80">
-                            <div class="flex items-center justify-between pb-3 mb-3.5 border-b border-slate-100">
-                                <div class="flex items-center gap-2">
-                                    <div class="w-8 h-8 rounded-xl bg-skybrand-100 text-skybrand-500 flex items-center justify-center text-xs shrink-0">
-                                        <i class="fa-solid fa-newspaper"></i>
-                                    </div>
-                                    <h3 class="font-bold text-sm text-slate-900">Riwayat Berita Terbaru</h3>
-                                </div>
-                                <button onclick="navigateTo('berita')" class="text-[11px] font-semibold text-skybrand-500 hover:underline shrink-0">Semua</button>
-                            </div>
-                            <ul id="sidebar-recent-news" class="space-y-2.5">
-                                <!-- Diisi otomatis 5 item via JS -->
-                            </ul>
-                        </div>
-                    </aside>
-
-                </div> <!-- Akhir Grid 2 Kolom di Bawah Kartu Statistik -->
-
-            </main>
-
-            <!-- =========================================================
-                 FOOTER RESMI SEKOLAH
-                 ========================================================= -->
-            <footer class="bg-navy-950 text-sky-100 mt-12 border-t border-navy-800">
-                <div class="max-w-7xl mx-auto px-6 lg:px-8 py-10">
-                    <div class="grid grid-cols-1 md:grid-cols-3 gap-8 pb-8 border-b border-white/10">
-                        <!-- Kolom 1: Identitas Resmi -->
-                        <div class="space-y-3">
-                            <div class="flex items-center gap-3">
-                                <div class="w-10 h-10 rounded-xl bg-white p-1 flex items-center justify-center overflow-hidden">
-                                    <img src="https://drive.google.com/thumbnail?id=15GIdBj1TLGum-FOulqeEAq8-3QtqXY3k&sz=w400" 
-                                         onerror="this.onerror=null; this.src='https://placehold.co/120x120/ffffff/0a2540?text=SDN+01';" 
-                                         alt="Logo Footer" class="w-full h-full object-contain">
-                                </div>
-                                <div>
-                                    <h3 class="font-bold text-white text-base">SD Negeri Kapuk 01</h3>
-                                    <p class="text-xs text-sky-300">NPSN: 20105286</p>
-                                </div>
-                            </div>
-                            <p class="text-xs text-sky-200/80 leading-relaxed">
-                                Lembaga pendidikan dasar negeri di bawah naungan Dinas Pendidikan Provinsi DKI Jakarta yang berkomitmen mencetak generasi unggul dan berkarakter.
-                            </p>
-                        </div>
-
-                        <!-- Kolom 2: Alamat & Kontak -->
-                        <div class="space-y-2.5 text-xs">
-                            <h4 class="font-bold text-white text-sm uppercase tracking-wider mb-3">Alamat & Kontak Resmi</h4>
-                            <p class="flex items-start gap-2.5 text-sky-200/90">
-                                <i class="fa-solid fa-location-dot text-sky-400 mt-0.5"></i>
-                                <span>Jl. Kapuk Raya No 48, Kel. Kapuk, Kec. Cengkareng, Kota Administrasi Jakarta Barat, DKI Jakarta</span>
-                            </p>
-                            <p class="flex items-center gap-2.5 text-sky-200/90">
-                                <i class="fa-solid fa-envelope text-sky-400"></i>
-                                <span>sdnkapuk01pg@gmail.com</span>
-                            </p>
-                            <p class="flex items-center gap-2.5 text-sky-200/90">
-                                <i class="fa-solid fa-clock text-sky-400"></i>
-                                <span>Senin – Jumat: 06.30 – 15.00 WIB</span>
-                            </p>
-                        </div>
-
-                        <!-- Kolom 3: Pintasan Cepat -->
-                        <div class="space-y-2 text-xs">
-                            <h4 class="font-bold text-white text-sm uppercase tracking-wider mb-3">Pintasan Navigasi</h4>
-                            <ul class="space-y-2 text-sky-200/90">
-                                <li><button onclick="navigateTo('beranda')" class="hover:text-white transition">Beranda Utama</button></li>
-                                <li><button onclick="navigateTo('profil')" class="hover:text-white transition">Profil & Visi Misi</button></li>
-                                <li><button onclick="navigateTo('berita')" class="hover:text-white transition">Berita Terbaru</button></li>
-                                <li><button onclick="navigateTo('pemberitahuan')" class="hover:text-white transition">Pemberitahuan Resmi</button></li>
-                                <li><button onclick="navigateTo('dokumentasi')" class="hover:text-white transition">Dokumentasi Kegiatan</button></li>
-                            </ul>
-                        </div>
+                        <button onclick="navigateTo('pemberitahuan')" class="text-[11px] font-bold text-brandgreen-600 hover:underline shrink-0">Semua</button>
                     </div>
-
-                    <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-sky-300/75">
-                        <p>&copy; <span id="footer-year"></span> <strong>SD Negeri Kapuk 01</strong> (NPSN: 20105286). Hak Cipta Dilindungi.</p>
-                        <p>Dikelola oleh Tim IT & Guru SD Negeri Kapuk 01</p>
-                    </div>
+                    <ul id="sidebar-recent-announcements" class="space-y-2.5">
+                        <!-- Diisi otomatis 5 item via JS -->
+                    </ul>
                 </div>
-            </footer>
+
+                <!-- Widget 2: 5 Riwayat Ringkas Berita Terbaru -->
+                <div class="bg-white rounded-3xl p-5 shadow-xs border border-slate-200/80">
+                    <div class="flex items-center justify-between pb-3 mb-3.5 border-b border-slate-100">
+                        <div class="flex items-center gap-2">
+                            <div class="w-8 h-8 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center text-xs shrink-0">
+                                <i class="fa-solid fa-newspaper"></i>
+                            </div>
+                            <h3 class="font-display font-bold text-sm text-slate-900">Riwayat Berita Terbaru</h3>
+                        </div>
+                        <button onclick="navigateTo('berita')" class="text-[11px] font-bold text-brandgreen-600 hover:underline shrink-0">Semua</button>
+                    </div>
+                    <ul id="sidebar-recent-news" class="space-y-2.5">
+                        <!-- Diisi otomatis 5 item via JS -->
+                    </ul>
+                </div>
+            </aside>
+
+        </div> <!-- Akhir Grid 2 Kolom di Bawah Kartu Statistik -->
+
+    </main>
+
+    <!-- =========================================================
+         FOOTER RESMI SEKOLAH
+         ========================================================= -->
+    <footer id="footer-kontak" class="bg-navy-950 text-slate-200 mt-12 border-t border-navy-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 pb-8 border-b border-white/10">
+                <!-- Kolom 1: Identitas Resmi -->
+                <div class="space-y-3">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-white p-1 flex items-center justify-center overflow-hidden">
+                            <img src="https://drive.google.com/thumbnail?id=15GIdBj1TLGum-FOulqeEAq8-3QtqXY3k&sz=w400" 
+                                 onerror="this.onerror=null; this.src='https://placehold.co/120x120/ffffff/0a2540?text=SDN+01';" 
+                                 alt="Logo Footer" class="w-full h-full object-contain">
+                        </div>
+                        <div>
+                            <h3 class="font-display font-bold text-white text-base">SD Negeri Kapuk 01</h3>
+                            <p class="text-xs text-emerald-400 font-semibold">NPSN: 20105286</p>
+                        </div>
+                    </div>
+                    <p class="text-xs text-slate-300/80 leading-relaxed">
+                        Lembaga pendidikan dasar negeri di bawah naungan Dinas Pendidikan Provinsi DKI Jakarta yang berkomitmen mencetak generasi unggul dan berkarakter.
+                    </p>
+                </div>
+
+                <!-- Kolom 2: Alamat & Kontak -->
+                <div class="space-y-2.5 text-xs">
+                    <h4 class="font-display font-bold text-white text-sm uppercase tracking-wider mb-3">Alamat & Kontak Resmi</h4>
+                    <p class="flex items-start gap-2.5 text-slate-300">
+                        <i class="fa-solid fa-location-dot text-emerald-400 mt-0.5"></i>
+                        <span>Jl. Kapuk Raya No 48, Kel. Kapuk, Kec. Cengkareng, Kota Administrasi Jakarta Barat, DKI Jakarta</span>
+                    </p>
+                    <p class="flex items-center gap-2.5 text-slate-300">
+                        <i class="fa-solid fa-envelope text-emerald-400"></i>
+                        <span>sdnkapuk01pg@gmail.com</span>
+                    </p>
+                    <p class="flex items-center gap-2.5 text-slate-300">
+                        <i class="fa-solid fa-clock text-emerald-400"></i>
+                        <span>Senin – Jumat: 06.30 – 15.00 WIB</span>
+                    </p>
+                </div>
+
+                <!-- Kolom 3: Pintasan Cepat -->
+                <div class="space-y-2 text-xs">
+                    <h4 class="font-display font-bold text-white text-sm uppercase tracking-wider mb-3">Pintasan Navigasi</h4>
+                    <ul class="space-y-2 text-slate-300">
+                        <li><button onclick="navigateTo('beranda')" class="hover:text-emerald-400 transition">Beranda Utama</button></li>
+                        <li><button onclick="navigateTo('profil')" class="hover:text-emerald-400 transition">Profil & Visi Misi</button></li>
+                        <li><button onclick="navigateTo('berita')" class="hover:text-emerald-400 transition">Berita Terbaru</button></li>
+                        <li><button onclick="navigateTo('pemberitahuan')" class="hover:text-emerald-400 transition">Pemberitahuan Resmi</button></li>
+                        <li><button onclick="navigateTo('dokumentasi')" class="hover:text-emerald-400 transition">Dokumentasi Kegiatan</button></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-400">
+                <p>&copy; <span id="footer-year"></span> <strong>SD Negeri Kapuk 01</strong> (NPSN: 20105286). Hak Cipta Dilindungi.</p>
+                <p>Dikelola oleh Tim IT & Guru SD Negeri Kapuk 01</p>
+            </div>
         </div>
-    </div>
+    </footer>
 
     <!-- =========================================================
          MODAL-MODAL DINAMIS (LOGIN ADMIN, TAMBAH/EDIT KONTEN, DETAIL)
          ========================================================= -->
 
     <!-- Modal Login Admin -->
-    <div id="admin-login-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs">
+    <div id="admin-login-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 bg-slate-900/70 backdrop-blur-xs">
         <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl border border-slate-100">
             <div class="w-12 h-12 rounded-2xl bg-navy-900 text-white flex items-center justify-center text-xl mb-4 mx-auto">
                 <i class="fa-solid fa-user-shield"></i>
             </div>
-            <h3 class="text-lg font-extrabold text-center text-slate-900">Akses Admin / Guru</h3>
+            <h3 class="font-display text-lg font-extrabold text-center text-slate-900">Akses Admin / Guru</h3>
             <p class="text-xs text-center text-slate-500 mt-1 mb-5">
                 Masukkan PIN Pengelola untuk mengaktifkan fitur edit & tambah konten (PIN Default: <strong class="text-navy-800">1234</strong>).
             </p>
-            <input type="password" id="admin-pin-input" maxlength="8" placeholder="Masukkan PIN (1234)" class="w-full px-4 py-3 text-center tracking-widest font-bold text-lg rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-skybrand-500 mb-4">
+            <input type="password" id="admin-pin-input" maxlength="8" placeholder="Masukkan PIN (1234)" class="w-full px-4 py-3 text-center tracking-widest font-bold text-lg rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-brandgreen-500 mb-4">
             <div class="flex gap-2">
                 <button onclick="closeAdminLoginModal()" class="flex-1 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition">Batal</button>
-                <button onclick="verifyAdminPin()" class="flex-1 py-2.5 rounded-xl bg-navy-900 hover:bg-navy-800 text-white text-xs font-bold transition shadow-md">Masuk</button>
+                <button onclick="verifyAdminPin()" class="flex-1 py-2.5 rounded-xl bg-brandgreen-500 hover:bg-brandgreen-600 text-white text-xs font-bold transition shadow-md">Masuk</button>
             </div>
         </div>
     </div>
 
     <!-- Modal Ganti PIN Admin -->
-    <div id="change-pin-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs">
+    <div id="change-pin-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 bg-slate-900/70 backdrop-blur-xs">
         <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl border border-slate-100">
-            <div class="w-12 h-12 rounded-2xl bg-skybrand-500 text-white flex items-center justify-center text-xl mb-4 mx-auto">
+            <div class="w-12 h-12 rounded-2xl bg-brandgreen-500 text-white flex items-center justify-center text-xl mb-4 mx-auto">
                 <i class="fa-solid fa-key"></i>
             </div>
-            <h3 class="text-lg font-extrabold text-center text-slate-900">Ganti PIN Admin</h3>
+            <h3 class="font-display text-lg font-extrabold text-center text-slate-900">Ganti PIN Admin</h3>
             <p class="text-xs text-center text-slate-500 mt-1 mb-5">
                 Buat PIN baru (4–8 digit) untuk keamanan akses pengelola website sekolah.
             </p>
-            <input type="password" id="new-pin-input" maxlength="8" placeholder="Masukkan PIN Baru" class="w-full px-4 py-3 text-center tracking-widest font-bold text-lg rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-skybrand-500 mb-4">
+            <input type="password" id="new-pin-input" maxlength="8" placeholder="Masukkan PIN Baru" class="w-full px-4 py-3 text-center tracking-widest font-bold text-lg rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-brandgreen-500 mb-4">
             <div class="flex gap-2">
                 <button onclick="closeChangePinModal()" class="flex-1 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition">Batal</button>
-                <button onclick="saveNewAdminPin()" class="flex-1 py-2.5 rounded-xl bg-skybrand-500 hover:bg-navy-800 text-white text-xs font-bold transition shadow-md">Simpan PIN</button>
+                <button onclick="saveNewAdminPin()" class="flex-1 py-2.5 rounded-xl bg-brandgreen-500 hover:bg-brandgreen-600 text-white text-xs font-bold transition shadow-md">Simpan PIN</button>
             </div>
         </div>
     </div>
 
     <!-- Modal Pengaturan URL Google Apps Script (GAS) -->
-    <div id="gas-config-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs">
+    <div id="gas-config-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 bg-slate-900/70 backdrop-blur-xs">
         <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-slate-100">
             <div class="w-12 h-12 rounded-2xl bg-emerald-600 text-white flex items-center justify-center text-xl mb-4 mx-auto">
                 <i class="fa-solid fa-bolt"></i>
             </div>
-            <h3 class="text-lg font-extrabold text-center text-slate-900">Hubungkan Web App GAS</h3>
+            <h3 class="font-display text-lg font-extrabold text-center text-slate-900">Hubungkan Web App GAS</h3>
             <p class="text-xs text-center text-slate-500 mt-1 mb-4 leading-relaxed">
                 Tempelkan URL hasil deploy <strong>Google Apps Script Web App</strong> (<code class="text-emerald-700">https://script.google.com/macros/s/.../exec</code>) untuk menarik data Peserta Didik, Rombel, dan GTK secara otomatis.
             </p>
@@ -633,21 +605,21 @@
     </div>
 
     <!-- Modal Edit Profil -->
-    <div id="edit-profile-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs overflow-y-auto">
+    <div id="edit-profile-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 bg-slate-900/70 backdrop-blur-xs overflow-y-auto">
         <div class="bg-white rounded-3xl max-w-xl w-full p-6 shadow-2xl my-8">
-            <h3 class="text-lg font-bold text-slate-900 mb-4">Edit Profil, Visi & Misi Sekolah</h3>
+            <h3 class="font-display text-lg font-bold text-slate-900 mb-4">Edit Profil, Visi & Misi Sekolah</h3>
             <div class="space-y-4 text-xs">
                 <div>
                     <label class="block font-semibold text-slate-700 mb-1">Gambaran Umum / Sambutan</label>
-                    <textarea id="input-profile-desc" rows="4" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-skybrand-500 focus:outline-none"></textarea>
+                    <textarea id="input-profile-desc" rows="4" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-brandgreen-500 focus:outline-none"></textarea>
                 </div>
                 <div>
                     <label class="block font-semibold text-slate-700 mb-1">Visi Sekolah</label>
-                    <textarea id="input-profile-visi" rows="2" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-skybrand-500 focus:outline-none"></textarea>
+                    <textarea id="input-profile-visi" rows="2" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-brandgreen-500 focus:outline-none"></textarea>
                 </div>
                 <div>
                     <label class="block font-semibold text-slate-700 mb-1">Misi Sekolah (Pisahkan tiap poin dengan baris baru)</label>
-                    <textarea id="input-profile-misi" rows="4" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-skybrand-500 focus:outline-none"></textarea>
+                    <textarea id="input-profile-misi" rows="4" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-brandgreen-500 focus:outline-none"></textarea>
                 </div>
             </div>
             <div class="flex justify-end gap-2 mt-6">
@@ -657,36 +629,40 @@
         </div>
     </div>
 
-    <!-- Modal Edit Sambutan Banner -->
-    <div id="edit-banner-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs">
+    <!-- Modal Edit Sambutan & Foto Hero Banner -->
+    <div id="edit-banner-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 bg-slate-900/70 backdrop-blur-xs">
         <div class="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl">
-            <h3 class="text-lg font-bold text-slate-900 mb-4">Edit Sambutan Banner</h3>
+            <h3 class="font-display text-lg font-bold text-slate-900 mb-4">Edit Sambutan & Foto Latar Hero</h3>
             <div class="space-y-3.5 text-xs">
                 <div>
-                    <label class="block font-semibold text-slate-700 mb-1">Judul Utama Banner</label>
-                    <input type="text" id="input-banner-title" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-skybrand-500">
+                    <label class="block font-semibold text-slate-700 mb-1">Judul Utama Hero</label>
+                    <input type="text" id="input-banner-title" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-brandgreen-500">
                 </div>
                 <div>
                     <label class="block font-semibold text-slate-700 mb-1">Deskripsi Sambutan</label>
-                    <textarea id="input-banner-subtitle" rows="3" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-skybrand-500"></textarea>
+                    <textarea id="input-banner-subtitle" rows="3" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-brandgreen-500"></textarea>
+                </div>
+                <div>
+                    <label class="block font-semibold text-slate-700 mb-1">URL Foto Gedung / Halaman Sekolah (Opsional, mendukung link Google Drive)</label>
+                    <input type="url" id="input-banner-hero-image" placeholder="Kosongkan untuk memakai foto bawaan" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-brandgreen-500">
                 </div>
             </div>
             <div class="flex justify-end gap-2 mt-6">
                 <button onclick="closeModal('edit-banner-modal')" class="px-4 py-2.5 rounded-xl bg-slate-100 text-slate-700 text-xs font-semibold">Batal</button>
-                <button onclick="saveBannerChanges()" class="px-5 py-2.5 rounded-xl bg-navy-900 text-white text-xs font-bold">Simpan Perubahan</button>
+                <button onclick="saveBannerChanges()" class="px-5 py-2.5 rounded-xl bg-brandgreen-500 hover:bg-brandgreen-600 text-white text-xs font-bold">Simpan Perubahan</button>
             </div>
         </div>
     </div>
 
     <!-- Modal Tambah / Edit Berita -->
-    <div id="add-news-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs">
+    <div id="add-news-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 bg-slate-900/70 backdrop-blur-xs">
         <div class="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl">
-            <h3 id="news-modal-heading" class="text-lg font-bold text-slate-900 mb-4">Tambah Berita Terbaru</h3>
+            <h3 id="news-modal-heading" class="font-display text-lg font-bold text-slate-900 mb-4">Tambah Berita Terbaru</h3>
             <input type="hidden" id="edit-news-id" value="">
             <div class="space-y-3.5 text-xs">
                 <div>
                     <label class="block font-semibold text-slate-700 mb-1">Judul Berita</label>
-                    <input type="text" id="news-title" placeholder="Contoh: Kegiatan Upacara Hari Pendidikan Nasional" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-skybrand-500">
+                    <input type="text" id="news-title" placeholder="Contoh: Kegiatan Upacara Hari Pendidikan Nasional" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-brandgreen-500">
                 </div>
                 <div class="grid grid-cols-2 gap-3">
                     <div>
@@ -713,20 +689,20 @@
                 </div>
                 <div>
                     <label class="block font-semibold text-slate-700 mb-1">Isi Berita</label>
-                    <textarea id="news-content" rows="4" placeholder="Tulis isi berita lengkap di sini..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-skybrand-500"></textarea>
+                    <textarea id="news-content" rows="4" placeholder="Tulis isi berita lengkap di sini..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-brandgreen-500"></textarea>
                 </div>
             </div>
             <div class="flex justify-end gap-2 mt-6">
                 <button onclick="closeModal('add-news-modal')" class="px-4 py-2.5 rounded-xl bg-slate-100 text-slate-700 text-xs font-semibold">Batal</button>
-                <button id="news-modal-submit-btn" onclick="submitNewNews()" class="px-5 py-2.5 rounded-xl bg-skybrand-500 text-white text-xs font-bold">Publikasikan Berita</button>
+                <button id="news-modal-submit-btn" onclick="submitNewNews()" class="px-5 py-2.5 rounded-xl bg-brandgreen-500 text-white text-xs font-bold">Publikasikan Berita</button>
             </div>
         </div>
     </div>
 
     <!-- Modal Tambah / Edit Pemberitahuan -->
-    <div id="add-announcement-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs">
+    <div id="add-announcement-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 bg-slate-900/70 backdrop-blur-xs">
         <div class="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl">
-            <h3 id="ann-modal-heading" class="text-lg font-bold text-slate-900 mb-4">Buat Pemberitahuan Baru</h3>
+            <h3 id="ann-modal-heading" class="font-display text-lg font-bold text-slate-900 mb-4">Buat Pemberitahuan Baru</h3>
             <input type="hidden" id="edit-ann-id" value="">
             <div class="space-y-3.5 text-xs">
                 <div>
@@ -758,9 +734,9 @@
     </div>
 
     <!-- Modal Tambah / Edit Dokumentasi -->
-    <div id="add-gallery-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs">
+    <div id="add-gallery-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 bg-slate-900/70 backdrop-blur-xs">
         <div class="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl">
-            <h3 id="gal-modal-heading" class="text-lg font-bold text-slate-900 mb-4">Tambah Foto Dokumentasi</h3>
+            <h3 id="gal-modal-heading" class="font-display text-lg font-bold text-slate-900 mb-4">Tambah Foto Dokumentasi</h3>
             <input type="hidden" id="edit-gal-id" value="">
             <div class="space-y-3.5 text-xs">
                 <div>
@@ -784,7 +760,7 @@
     </div>
 
     <!-- Modal Baca Detail Berita -->
-    <div id="read-news-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs overflow-y-auto">
+    <div id="read-news-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 bg-slate-900/70 backdrop-blur-xs overflow-y-auto">
         <div class="bg-white rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl my-8">
             <div class="relative bg-slate-900 flex items-center justify-center">
                 <a id="detail-news-img-link" href="#" target="_blank" rel="noopener noreferrer" class="w-full flex items-center justify-center group" title="Klik untuk membuka gambar ukuran penuh di tab baru">
@@ -796,17 +772,17 @@
             </div>
             <div class="p-6 sm:p-8">
                 <div class="flex items-center gap-3 text-xs text-slate-500 mb-2">
-                    <span id="detail-news-cat" class="px-2.5 py-1 rounded-lg bg-skybrand-100 text-navy-900 font-bold"></span>
+                    <span id="detail-news-cat" class="px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-800 font-bold"></span>
                     <span id="detail-news-date"></span>
                     <span>&bull;</span>
                     <span id="detail-news-author"></span>
                 </div>
-                <h3 id="detail-news-title" class="text-xl sm:text-2xl font-extrabold text-slate-900 mb-4"></h3>
+                <h3 id="detail-news-title" class="font-display text-xl sm:text-2xl font-extrabold text-slate-900 mb-4"></h3>
                 <p id="detail-news-body" class="text-sm text-slate-600 leading-relaxed whitespace-pre-line"></p>
                 
                 <!-- Tautan Lampiran / Gambar Utuh Google Drive -->
                 <div class="mt-6 pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
-                    <a id="detail-news-drive-btn" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-skybrand-500 hover:bg-navy-800 text-white text-xs font-bold shadow-sm transition">
+                    <a id="detail-news-drive-btn" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-brandgreen-500 hover:bg-brandgreen-600 text-white text-xs font-bold shadow-sm transition">
                         <i class="fa-brands fa-google-drive text-sm"></i>
                         <span id="detail-news-drive-label">Lihat Gambar / Dokumen Utuh di Google Drive</span>
                         <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
@@ -818,14 +794,14 @@
 
     <!-- Toast Notification -->
     <div id="toast-box" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
-        <div class="bg-navy-900 text-white px-4 py-3 rounded-2xl shadow-xl flex items-center gap-3 text-xs font-semibold border border-sky-400/30">
+        <div class="bg-navy-950 text-white px-4 py-3 rounded-2xl shadow-xl flex items-center gap-3 text-xs font-semibold border border-emerald-400/30">
             <i class="fa-solid fa-circle-check text-emerald-400 text-base"></i>
             <span id="toast-message">Perubahan berhasil disimpan!</span>
         </div>
     </div>
 
     <!-- =========================================================
-         JAVASCRIPT: DATABASE CLOUD REALTIME & LOGIKA DINAMIS
+         JAVASCRIPT: DATABASE CLOUD REALTIME, HERO SLIDER & LOGIKA GAS
          ========================================================= -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
@@ -842,12 +818,21 @@
         let schoolDocRef = null;
         let isCloudConnected = false;
 
+        // Hero Carousel State
+        let currentHeroSlide = 0;
+        const heroFallbackImages = [
+            "https://images.unsplash.com/photo-1580582932707-520aed937b7b?auto=format&fit=crop&w=1920&q=80",
+            "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=1920&q=80",
+            "https://images.unsplash.com/photo-1577896851231-70ef18881754?auto=format&fit=crop&w=1920&q=80"
+        ];
+
         const defaultSchoolData = {
             adminPin: "1234",
             gasApiUrl: "https://script.google.com/macros/s/AKfycbwCHLrSkqGE2G5piwEfP0C61nhE7hhAGEBIWolDQZWjVjjqiMHj10fhwkp1CCYkWASZ/exec",
             banner: {
                 title: "SD Negeri Kapuk 01",
-                subtitle: "Mewujudkan peserta didik yang berakhlak mulia, cerdas, terampil, kreatif, dan berwawasan global di lingkungan belajar yang ramah anak."
+                subtitle: "Mewujudkan peserta didik yang berakhlak mulia, cerdas, terampil, kreatif, dan berwawasan global di lingkungan belajar yang ramah anak.",
+                heroImage: ""
             },
             stats: {
                 siswa: "648",
@@ -938,7 +923,42 @@
         let schoolData = JSON.parse(JSON.stringify(defaultSchoolData));
 
         // ==========================================
-        // 2. INISIALISASI CLOUD STORAGE (FIRESTORE)
+        // 2. HERO CAROUSEL SLIDER
+        // ==========================================
+        function getHeroSlidesList() {
+            const customImg = normalizeImageUrl(schoolData.banner.heroImage);
+            if (customImg) {
+                return [customImg, heroFallbackImages[1], heroFallbackImages[2]];
+            }
+            return heroFallbackImages;
+        }
+
+        window.setHeroSlide = function(idx) {
+            const slides = getHeroSlidesList();
+            currentHeroSlide = (idx + slides.length) % slides.length;
+            const imgEl = document.getElementById('hero-bg-img');
+            if (imgEl) {
+                imgEl.src = slides[currentHeroSlide];
+            }
+            document.querySelectorAll('.hero-dot').forEach((dot, i) => {
+                if (i === currentHeroSlide) {
+                    dot.className = "hero-dot w-7 h-2 rounded-full bg-brandgreen-500 transition-all";
+                } else {
+                    dot.className = "hero-dot w-2 h-2 rounded-full bg-white/40 hover:bg-white/70 transition-all";
+                }
+            });
+        };
+
+        window.nextHeroSlide = function() {
+            setHeroSlide(currentHeroSlide + 1);
+        };
+
+        window.prevHeroSlide = function() {
+            setHeroSlide(currentHeroSlide - 1);
+        };
+
+        // ==========================================
+        // 3. INISIALISASI CLOUD STORAGE (FIRESTORE)
         // ==========================================
         const LOCAL_STORAGE_KEY = 'sdn_kapuk_01_portal_data_v1';
         const LOCAL_GAS_URL_KEY = 'sdn_kapuk_01_gas_url';
@@ -983,17 +1003,13 @@
             const badge = document.getElementById('cloud-sync-badge');
             if (!badge) return;
             if (status === 'connected') {
-                badge.className = "w-full flex items-center justify-center gap-2 text-[11px] font-semibold px-3 py-2 rounded-xl bg-emerald-500/20 text-emerald-200 border border-emerald-400/30";
-                badge.innerHTML = `<i class="fa-solid fa-cloud-check text-emerald-300"></i><span>Tersimpan di Cloud</span>`;
+                badge.innerHTML = `<i class="fa-solid fa-cloud-check text-emerald-400"></i><span>Cloud Aktif</span>`;
             } else if (status === 'gas') {
-                badge.className = "w-full flex items-center justify-center gap-2 text-[11px] font-semibold px-3 py-2 rounded-xl bg-emerald-500/20 text-emerald-200 border border-emerald-400/30";
-                badge.innerHTML = `<i class="fa-solid fa-table text-emerald-300"></i><span>Tersimpan di Sheets</span>`;
+                badge.innerHTML = `<i class="fa-solid fa-table text-emerald-400"></i><span>Google Sheets</span>`;
             } else if (status === 'saving') {
-                badge.className = "w-full flex items-center justify-center gap-2 text-[11px] font-semibold px-3 py-2 rounded-xl bg-amber-400/20 text-amber-200 border border-amber-300/30";
-                badge.innerHTML = `<i class="fa-solid fa-arrows-rotate fa-spin text-amber-300"></i><span>Menyimpan...</span>`;
+                badge.innerHTML = `<i class="fa-solid fa-arrows-rotate fa-spin text-amber-400"></i><span>Menyimpan...</span>`;
             } else {
-                badge.className = "w-full flex items-center justify-center gap-2 text-[11px] font-semibold px-3 py-2 rounded-xl bg-navy-950/35 text-sky-200 border border-white/15";
-                badge.innerHTML = `<i class="fa-solid fa-database text-sky-300"></i><span>Penyimpanan Lokal</span>`;
+                badge.innerHTML = `<i class="fa-solid fa-database text-sky-300"></i><span>Lokal</span>`;
             }
         }
 
@@ -1117,7 +1133,7 @@
         }
 
         // ==========================================
-        // 3. NAVIGASI & RESPONSIVE SIDEBAR
+        // 4. NAVIGASI TOP BAR & RESPONSIVE DRAWER
         // ==========================================
         window.navigateTo = function(targetPage) {
             currentPage = targetPage;
@@ -1126,34 +1142,37 @@
             const activeView = document.getElementById(`view-${targetPage}`);
             if (activeView) activeView.classList.remove('hidden');
 
-            document.querySelectorAll('.nav-btn').forEach(btn => {
+            document.querySelectorAll('#desktop-nav .nav-btn').forEach(btn => {
                 const isTarget = btn.getAttribute('data-target') === targetPage;
                 if (isTarget) {
-                    btn.className = "nav-btn w-full flex items-center justify-between px-3.5 py-3 rounded-xl text-sm font-bold transition-all bg-white text-navy-900 shadow-md";
+                    btn.classList.remove('text-white/90', 'font-medium');
+                    btn.classList.add('text-emerald-400', 'font-bold');
                 } else {
-                    btn.className = "nav-btn w-full flex items-center justify-between px-3.5 py-3 rounded-xl text-sm font-medium text-sky-100 hover:bg-white/15 hover:text-white transition-all";
+                    btn.classList.remove('text-emerald-400', 'font-bold');
+                    btn.classList.add('text-white/90', 'font-medium');
                 }
             });
 
-            const sidebar = document.getElementById('left-sidebar');
-            const backdrop = document.getElementById('sidebar-backdrop');
-            if (!sidebar.classList.contains('-translate-x-full') && window.innerWidth < 1024) {
-                sidebar.classList.add('-translate-x-full');
-                backdrop.classList.add('hidden');
+            const drawer = document.getElementById('mobile-nav-drawer');
+            if (drawer && !drawer.classList.contains('hidden')) {
+                drawer.classList.add('hidden');
             }
 
-            window.scrollTo({ top: 0, behavior: 'smooth' });
+            const mainEl = document.querySelector('main');
+            if (targetPage !== 'beranda' && mainEl) {
+                mainEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            } else {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
         };
 
-        window.toggleMobileSidebar = function() {
-            const sidebar = document.getElementById('left-sidebar');
-            const backdrop = document.getElementById('sidebar-backdrop');
-            sidebar.classList.toggle('-translate-x-full');
-            backdrop.classList.toggle('hidden');
+        window.toggleMobileMenu = function() {
+            const drawer = document.getElementById('mobile-nav-drawer');
+            if (drawer) drawer.classList.toggle('hidden');
         };
 
         // ==========================================
-        // 4. MODE ADMIN / GURU PENGELOLA
+        // 5. MODE ADMIN / GURU PENGELOLA
         // ==========================================
         window.handleAdminButtonClick = function() {
             if (isAdminMode) {
@@ -1210,26 +1229,18 @@
         });
 
         function updateAdminUI() {
-            const dot = document.getElementById('admin-status-dot');
-            const text = document.getElementById('admin-status-text');
             const btn = document.getElementById('toggle-admin-btn');
             const changePinBtn = document.getElementById('change-pin-btn');
             const adminControls = document.querySelectorAll('.admin-only-control');
 
             if (isAdminMode) {
-                dot.className = "w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse";
-                text.textContent = "Mode Admin / Guru Aktif";
-                text.className = "text-xs font-bold text-emerald-300";
-                btn.className = "w-full py-2.5 px-3 rounded-xl bg-rose-500 hover:bg-rose-600 text-white text-xs font-bold shadow-sm transition flex items-center justify-center gap-2";
-                btn.innerHTML = `<i class="fa-solid fa-right-from-bracket"></i><span>Keluar Mode Admin</span>`;
+                btn.className = "px-4 sm:px-5 py-2.5 rounded-full bg-rose-500 hover:bg-rose-600 text-white text-xs sm:text-sm font-bold shadow-lg active:scale-95 transition flex items-center gap-2 whitespace-nowrap";
+                btn.innerHTML = `<i class="fa-solid fa-right-from-bracket text-xs"></i><span>Keluar</span>`;
                 if (changePinBtn) changePinBtn.classList.remove('hidden');
                 adminControls.forEach(el => el.classList.remove('hidden'));
             } else {
-                dot.className = "w-2.5 h-2.5 rounded-full bg-slate-300";
-                text.textContent = "Mode Pengunjung";
-                text.className = "text-xs font-semibold text-sky-100";
-                btn.className = "w-full py-2.5 px-3 rounded-xl bg-white text-navy-900 hover:bg-sky-50 text-xs font-bold shadow-sm transition flex items-center justify-center gap-2";
-                btn.innerHTML = `<i class="fa-solid fa-lock"></i><span>Masuk Mode Admin</span>`;
+                btn.className = "px-4 sm:px-5 py-2.5 rounded-full bg-brandgreen-500 hover:bg-brandgreen-600 text-white text-xs sm:text-sm font-bold shadow-lg shadow-emerald-500/25 active:scale-95 transition flex items-center gap-2 whitespace-nowrap";
+                btn.innerHTML = `<span>Login</span><i class="fa-solid fa-arrow-right text-xs"></i>`;
                 if (changePinBtn) changePinBtn.classList.add('hidden');
                 adminControls.forEach(el => el.classList.add('hidden'));
             }
@@ -1237,23 +1248,23 @@
         }
 
         // ==========================================
-        // 5. RENDER DINAMIS SELURUH KOMPONEN
+        // 6. RENDER DINAMIS SELURUH KOMPONEN
         // ==========================================
         function normalizeImageUrl(url) {
             const raw = (url || '').trim();
             if (!raw) return '';
-            // Otomatis ubah link share Google Drive (/file/d/ID/view atau ?id=ID) menjadi URL gambar direct
             const driveMatch = raw.match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?id=)([a-zA-Z0-9_-]+)/);
             if (driveMatch && driveMatch[1]) {
-                return `https://drive.google.com/thumbnail?id=${driveMatch[1]}&sz=w1000`;
+                return `https://drive.google.com/thumbnail?id=${driveMatch[1]}&sz=w1200`;
             }
             return raw;
         }
 
         function renderAll() {
-            // Banner
+            // Hero Banner
             document.getElementById('banner-title').textContent = schoolData.banner.title;
             document.getElementById('banner-subtitle').textContent = schoolData.banner.subtitle;
+            setHeroSlide(currentHeroSlide);
 
             // Status Koneksi GAS
             const gasLabel = document.getElementById('gas-status-label');
@@ -1270,35 +1281,39 @@
                 }
             }
 
-            // Badge jumlah di sidebar
+            // Badge jumlah di navbar
             document.getElementById('badge-berita').textContent = schoolData.news.length;
             document.getElementById('badge-pengumuman').textContent = schoolData.announcements.length;
+            const badgeBeritaMob = document.getElementById('badge-berita-mobile');
+            const badgePengumumanMob = document.getElementById('badge-pengumuman-mobile');
+            if (badgeBeritaMob) badgeBeritaMob.textContent = schoolData.news.length;
+            if (badgePengumumanMob) badgePengumumanMob.textContent = schoolData.announcements.length;
 
-            // Statistik Beranda
+            // Statistik Beranda (Kartu mengambang)
             const statsItems = [
-                { key: 'siswa', label: 'Peserta Didik', value: schoolData.stats.siswa, icon: 'fa-children', color: 'bg-skybrand-100 text-skybrand-500' },
-                { key: 'guru', label: 'Guru & Tendik', value: schoolData.stats.guru, icon: 'fa-chalkboard-user', color: 'bg-indigo-100 text-indigo-600' },
-                { key: 'rombel', label: 'Rombel Kelas', value: schoolData.stats.rombel, icon: 'fa-door-open', color: 'bg-emerald-100 text-emerald-600' },
+                { key: 'siswa', label: 'Peserta Didik', value: schoolData.stats.siswa, icon: 'fa-children', color: 'bg-emerald-100 text-emerald-600' },
+                { key: 'guru', label: 'Guru & Tendik', value: schoolData.stats.guru, icon: 'fa-chalkboard-user', color: 'bg-skybrand-100 text-skybrand-500' },
+                { key: 'rombel', label: 'Rombel Kelas', value: schoolData.stats.rombel, icon: 'fa-door-open', color: 'bg-indigo-100 text-indigo-600' },
                 { key: 'akreditasi', label: 'Akreditasi', value: schoolData.stats.akreditasi, icon: 'fa-award', color: 'bg-amber-100 text-amber-600' }
             ];
             document.getElementById('stats-grid').innerHTML = statsItems.map(item => `
-                <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-xs border border-slate-200/80 flex items-center justify-between gap-3 hover:shadow-md transition">
+                <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-md border border-slate-200/80 flex items-center justify-between gap-3 hover:shadow-lg transition">
                     <div class="flex items-center gap-3.5 min-w-0">
                         <div class="w-11 h-11 rounded-2xl ${item.color} flex items-center justify-center text-lg shrink-0">
                             <i class="fa-solid ${item.icon}"></i>
                         </div>
                         <div class="min-w-0">
                             <p class="text-xs text-slate-500 font-medium truncate">${item.label}</p>
-                            <p class="text-lg sm:text-xl font-extrabold text-slate-900 truncate">${item.value}</p>
+                            <p class="font-display text-lg sm:text-xl font-extrabold text-slate-900 truncate">${item.value}</p>
                         </div>
                     </div>
-                    ${isAdminMode ? `<button onclick="editStat('${item.key}', '${item.label}')" class="text-slate-400 hover:text-skybrand-500 p-1.5" title="Ubah Angka"><i class="fa-solid fa-pen text-xs"></i></button>` : ''}
+                    ${isAdminMode ? `<button onclick="editStat('${item.key}', '${item.label}')" class="text-slate-400 hover:text-brandgreen-600 p-1.5" title="Ubah Angka"><i class="fa-solid fa-pen text-xs"></i></button>` : ''}
                 </div>
             `).join('');
 
             // Pemberitahuan di Beranda (Max 3, tampil penuh tanpa terpotong)
             document.getElementById('home-announcements-list').innerHTML = schoolData.announcements.slice(0, 3).map(ann => `
-                <div class="p-4 rounded-2xl bg-slate-50 hover:bg-skybrand-100/40 border border-slate-200/70 transition">
+                <div class="p-4 rounded-2xl bg-slate-50 hover:bg-emerald-50/40 border border-slate-200/70 transition">
                     <div class="flex items-center justify-between gap-2 mb-1.5">
                         <span class="text-[10px] font-bold uppercase px-2.5 py-0.5 rounded-md ${ann.priority === 'Penting' ? 'bg-rose-100 text-rose-700' : 'bg-amber-100 text-amber-800'}">${ann.priority}</span>
                         <span class="text-[11px] text-slate-400">${ann.date}</span>
@@ -1306,7 +1321,7 @@
                     <h3 class="font-bold text-sm sm:text-base text-slate-900">${ann.title}</h3>
                     <p class="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed whitespace-pre-line">${ann.content}</p>
                     ${ann.driveLink ? `
-                        <a href="${ann.driveLink}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs font-bold text-skybrand-500 hover:underline mt-2.5">
+                        <a href="${ann.driveLink}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs font-bold text-brandgreen-600 hover:underline mt-2.5">
                             <i class="fa-brands fa-google-drive"></i> Buka Lampiran Google Drive
                         </a>
                     ` : ''}
@@ -1325,11 +1340,11 @@
                         </div>
                         <div class="p-4">
                             <p class="text-[11px] text-slate-400 mb-1">${n.date}</p>
-                            <h3 class="font-bold text-sm text-slate-900 group-hover:text-skybrand-500 transition line-clamp-2">${n.title}</h3>
+                            <h3 class="font-bold text-sm text-slate-900 group-hover:text-brandgreen-600 transition line-clamp-2">${n.title}</h3>
                         </div>
                     </div>
                     <div class="px-4 pb-3.5 pt-1 flex items-center justify-between">
-                        <span class="text-xs font-semibold text-skybrand-500 group-hover:translate-x-1 transition inline-flex items-center gap-1">Baca selengkapnya &rarr;</span>
+                        <span class="text-xs font-bold text-brandgreen-600 group-hover:translate-x-1 transition inline-flex items-center gap-1">Baca selengkapnya &rarr;</span>
                         ${n.driveLink ? `<i class="fa-brands fa-google-drive text-slate-400 text-xs" title="Tersedia lampiran Google Drive"></i>` : ''}
                     </div>
                 </article>
@@ -1342,7 +1357,7 @@
                 <div class="group relative rounded-2xl overflow-hidden h-48 bg-navy-900 shadow-xs">
                     <img src="${imgUrl}" onerror="this.onerror=null; this.src='https://placehold.co/600x400/184e8a/ffffff?text=Dokumentasi+SDN+Kapuk+01';" alt="${g.title}" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
                     <div class="absolute inset-0 bg-gradient-to-t from-navy-950/90 via-navy-950/30 to-transparent p-4 flex flex-col justify-end text-white">
-                        <span class="text-[10px] text-sky-300 font-semibold">${g.date}</span>
+                        <span class="text-[10px] text-emerald-300 font-semibold">${g.date}</span>
                         <h3 class="font-bold text-sm line-clamp-1">${g.title}</h3>
                     </div>
                 </div>
@@ -1380,11 +1395,11 @@
                         </div>
                     </div>
                     <div class="px-5 pb-5 space-y-2">
-                        <button onclick="openNewsDetail(${n.id})" class="w-full py-2.5 rounded-xl bg-slate-100 hover:bg-skybrand-500 text-slate-700 hover:text-white text-xs font-bold transition">
+                        <button onclick="openNewsDetail(${n.id})" class="w-full py-2.5 rounded-xl bg-slate-100 hover:bg-brandgreen-500 text-slate-700 hover:text-white text-xs font-bold transition">
                             Baca Selengkapnya
                         </button>
                         ${n.driveLink ? `
-                            <a href="${n.driveLink}" target="_blank" rel="noopener noreferrer" class="w-full py-2 rounded-xl bg-skybrand-100/70 hover:bg-navy-900 text-navy-900 hover:text-white text-[11px] font-bold transition flex items-center justify-center gap-1.5">
+                            <a href="${n.driveLink}" target="_blank" rel="noopener noreferrer" class="w-full py-2 rounded-xl bg-emerald-50 hover:bg-navy-900 text-emerald-800 hover:text-white text-[11px] font-bold transition flex items-center justify-center gap-1.5">
                                 <i class="fa-brands fa-google-drive"></i>
                                 <span>Buka Dokumen / Folder Drive</span>
                             </a>
@@ -1405,7 +1420,7 @@
                         <p class="text-sm text-slate-600 leading-relaxed">${ann.content}</p>
                         ${ann.driveLink ? `
                             <div class="pt-2">
-                                <a href="${ann.driveLink}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-skybrand-100/70 hover:bg-skybrand-500 text-navy-900 hover:text-white text-xs font-bold transition">
+                                <a href="${ann.driveLink}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-emerald-50 hover:bg-brandgreen-500 text-emerald-800 hover:text-white text-xs font-bold transition">
                                     <i class="fa-brands fa-google-drive"></i>
                                     <span>Buka Dokumen / Lampiran di Google Drive</span>
                                     <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
@@ -1473,12 +1488,12 @@
             if (recentNewsEl) {
                 recentNewsEl.innerHTML = schoolData.news.length
                     ? schoolData.news.slice(0, 5).map((n, idx) => `
-                        <li onclick="openNewsDetail(${n.id})" class="group cursor-pointer p-3 rounded-2xl bg-slate-50 hover:bg-skybrand-100/50 border border-slate-200/60 transition flex items-start gap-2.5">
+                        <li onclick="openNewsDetail(${n.id})" class="group cursor-pointer p-3 rounded-2xl bg-slate-50 hover:bg-emerald-50/60 border border-slate-200/60 transition flex items-start gap-2.5">
                             <span class="w-6 h-6 rounded-lg bg-navy-900 text-white text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5">${idx + 1}</span>
                             <div class="min-w-0 flex-1">
-                                <p class="text-xs font-bold text-slate-800 group-hover:text-skybrand-500 line-clamp-2 leading-snug">${n.title}</p>
+                                <p class="text-xs font-bold text-slate-800 group-hover:text-brandgreen-600 line-clamp-2 leading-snug">${n.title}</p>
                                 <div class="flex items-center gap-2 mt-1 text-[10px] text-slate-400">
-                                    <span class="font-semibold text-skybrand-500">${n.category}</span>
+                                    <span class="font-semibold text-brandgreen-600">${n.category}</span>
                                     <span>&bull;</span>
                                     <span>${n.date}</span>
                                 </div>
@@ -1490,7 +1505,7 @@
         }
 
         // ==========================================
-        // 6. AKSI CRUD DINAMIS ADMIN / GURU
+        // 7. AKSI CRUD DINAMIS ADMIN / GURU
         // ==========================================
         window.closeModal = function(id) {
             document.getElementById(id).classList.add('hidden');
@@ -1584,21 +1599,24 @@
             }
         };
 
-        // Edit Sambutan Banner
+        // Edit Sambutan Banner & Foto Hero
         window.openEditBannerModal = function() {
             document.getElementById('input-banner-title').value = schoolData.banner.title;
             document.getElementById('input-banner-subtitle').value = schoolData.banner.subtitle;
+            document.getElementById('input-banner-hero-image').value = schoolData.banner.heroImage || '';
             document.getElementById('edit-banner-modal').classList.remove('hidden');
         };
         window.saveBannerChanges = async function() {
             const title = document.getElementById('input-banner-title').value.trim();
             const subtitle = document.getElementById('input-banner-subtitle').value.trim();
+            const heroImage = document.getElementById('input-banner-hero-image').value.trim();
             if (!title) {
                 showToast("Judul banner wajib diisi!");
                 return;
             }
             schoolData.banner.title = title;
             schoolData.banner.subtitle = subtitle;
+            schoolData.banner.heroImage = heroImage;
             closeModal('edit-banner-modal');
             await saveSchoolDataToCloud();
         };
@@ -1852,7 +1870,6 @@
             document.getElementById('footer-year').textContent = now.getFullYear();
             renderAll();
             initCloudDatabase().then(() => {
-                // Tarik data ringan dari GAS di latar belakang tanpa memblokir tampilan awal
                 if (schoolData.gasApiUrl) {
                     syncStatsFromGas(false);
                 }
