@@ -643,8 +643,16 @@
                     <textarea id="input-banner-subtitle" rows="3" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-brandgreen-500"></textarea>
                 </div>
                 <div>
-                    <label class="block font-semibold text-slate-700 mb-1">URL Foto Gedung / Halaman Sekolah (Opsional, mendukung link Google Drive)</label>
-                    <input type="url" id="input-banner-hero-image" placeholder="Kosongkan untuk memakai foto bawaan" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-brandgreen-500">
+                    <label class="block font-semibold text-slate-700 mb-1">URL Foto Slide 1 (Utama - Mendukung Link Google Drive)</label>
+                    <input type="url" id="input-banner-hero-image-1" placeholder="Tempel link foto slide pertama..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-brandgreen-500">
+                </div>
+                <div>
+                    <label class="block font-semibold text-slate-700 mb-1">URL Foto Slide 2 (Opsional - Mendukung Link Google Drive)</label>
+                    <input type="url" id="input-banner-hero-image-2" placeholder="Tempel link foto slide kedua..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-brandgreen-500">
+                </div>
+                <div>
+                    <label class="block font-semibold text-slate-700 mb-1">URL Foto Slide 3 (Opsional - Mendukung Link Google Drive)</label>
+                    <input type="url" id="input-banner-hero-image-3" placeholder="Tempel link foto slide ketiga..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-brandgreen-500">
                 </div>
             </div>
             <div class="flex justify-end gap-2 mt-6">
@@ -832,7 +840,7 @@
             banner: {
                 title: "SD Negeri Kapuk 01",
                 subtitle: "Mewujudkan peserta didik yang berakhlak mulia, cerdas, terampil, kreatif, dan berwawasan global di lingkungan belajar yang ramah anak.",
-                heroImage: ""
+                heroImages: []
             },
             stats: {
                 siswa: "648",
@@ -925,10 +933,18 @@
         // ==========================================
         // 2. HERO CAROUSEL SLIDER
         // ==========================================
+        let heroAutoSlideTimer = null;
+
         function getHeroSlidesList() {
-            const customImg = normalizeImageUrl(schoolData.banner.heroImage);
-            if (customImg) {
-                return [customImg, heroFallbackImages[1], heroFallbackImages[2]];
+            const customList = Array.isArray(schoolData.banner.heroImages)
+                ? schoolData.banner.heroImages.map(u => normalizeImageUrl(u)).filter(Boolean)
+                : [];
+            if (customList.length > 0) {
+                return customList;
+            }
+            const legacySingle = normalizeImageUrl(schoolData.banner.heroImage);
+            if (legacySingle) {
+                return [legacySingle, heroFallbackImages[1], heroFallbackImages[2]];
             }
             return heroFallbackImages;
         }
@@ -940,13 +956,12 @@
             if (imgEl) {
                 imgEl.src = slides[currentHeroSlide];
             }
-            document.querySelectorAll('.hero-dot').forEach((dot, i) => {
-                if (i === currentHeroSlide) {
-                    dot.className = "hero-dot w-7 h-2 rounded-full bg-brandgreen-500 transition-all";
-                } else {
-                    dot.className = "hero-dot w-2 h-2 rounded-full bg-white/40 hover:bg-white/70 transition-all";
-                }
-            });
+            const dotsContainer = document.getElementById('hero-dots');
+            if (dotsContainer) {
+                dotsContainer.innerHTML = slides.map((_, i) => `
+                    <button onclick="setHeroSlide(${i})" class="hero-dot ${i === currentHeroSlide ? 'w-7 h-2 bg-brandgreen-500' : 'w-2 h-2 bg-white/40 hover:bg-white/70'} rounded-full transition-all" aria-label="Slide ${i + 1}"></button>
+                `).join('');
+            }
         };
 
         window.nextHeroSlide = function() {
@@ -957,8 +972,18 @@
             setHeroSlide(currentHeroSlide - 1);
         };
 
+        function startHeroAutoSlide() {
+            if (heroAutoSlideTimer) clearInterval(heroAutoSlideTimer);
+            heroAutoSlideTimer = setInterval(() => {
+                const slides = getHeroSlidesList();
+                if (slides.length > 1) {
+                    nextHeroSlide();
+                }
+            }, 6000);
+        }
+
         // ==========================================
-        // 3. INISIALISASI CLOUD STORAGE (FIRESTORE)
+        // 3. INISIALISASI CLOUD STORAGE (FIRESTORE & LOKAL)
         // ==========================================
         const LOCAL_STORAGE_KEY = 'sdn_kapuk_01_portal_data_v1';
         const LOCAL_GAS_URL_KEY = 'sdn_kapuk_01_gas_url';
@@ -999,25 +1024,10 @@
             }
         }
 
-        function updateCloudBadge(status) {
-            const badge = document.getElementById('cloud-sync-badge');
-            if (!badge) return;
-            if (status === 'connected') {
-                badge.innerHTML = `<i class="fa-solid fa-cloud-check text-emerald-400"></i><span>Cloud Aktif</span>`;
-            } else if (status === 'gas') {
-                badge.innerHTML = `<i class="fa-solid fa-table text-emerald-400"></i><span>Google Sheets</span>`;
-            } else if (status === 'saving') {
-                badge.innerHTML = `<i class="fa-solid fa-arrows-rotate fa-spin text-amber-400"></i><span>Menyimpan...</span>`;
-            } else {
-                badge.innerHTML = `<i class="fa-solid fa-database text-sky-300"></i><span>Lokal</span>`;
-            }
-        }
-
         async function initCloudDatabase() {
             loadLocalFallbackData();
             try {
                 if (typeof __firebase_config === 'undefined' || !__firebase_config) {
-                    updateCloudBadge(schoolData.gasApiUrl ? 'gas' : 'local');
                     renderAll();
                     return;
                 }
@@ -1035,7 +1045,6 @@
                 }
 
                 if (!auth.currentUser) {
-                    updateCloudBadge('local');
                     renderAll();
                     return;
                 }
@@ -1044,7 +1053,6 @@
 
                 onSnapshot(schoolDocRef, async (snapshot) => {
                     isCloudConnected = true;
-                    updateCloudBadge('connected');
                     if (snapshot.exists()) {
                         const remoteData = snapshot.data();
                         schoolData = {
@@ -1063,13 +1071,11 @@
                     renderAll();
                 }, (error) => {
                     console.error("Gagal menyinkronkan database:", error);
-                    updateCloudBadge('local');
                     renderAll();
                 });
 
             } catch (err) {
                 console.error("Error inisialisasi cloud:", err);
-                updateCloudBadge('local');
                 renderAll();
             }
         }
@@ -1084,7 +1090,6 @@
             const gasUrl = (schoolData.gasApiUrl || '').trim();
             if (gasUrl) {
                 try {
-                    updateCloudBadge('saving');
                     const res = await fetch(gasUrl, {
                         method: 'POST',
                         headers: { 'Content-Type': 'text/plain;charset=utf-8' },
@@ -1105,7 +1110,6 @@
                     const result = await res.json();
                     if (result && result.status === 'success') {
                         savedAnyRemote = true;
-                        updateCloudBadge(isCloudConnected ? 'connected' : 'gas');
                     }
                 } catch (gasErr) {
                     console.error("Gagal menyimpan CMS ke Google Sheets:", gasErr);
@@ -1115,10 +1119,8 @@
             // 2. Simpan ke Firebase Firestore jika berada di lingkungan Cloud Pratinjau
             if (isCloudConnected && schoolDocRef && auth?.currentUser) {
                 try {
-                    updateCloudBadge('saving');
                     await setDoc(schoolDocRef, schoolData);
                     savedAnyRemote = true;
-                    updateCloudBadge('connected');
                 } catch (err) {
                     console.error("Gagal menyimpan ke cloud:", err);
                 }
@@ -1127,13 +1129,12 @@
             if (savedAnyRemote) {
                 showToast(gasUrl ? "Tersimpan permanen di Google Sheets!" : "Tersimpan permanen di Cloud!");
             } else {
-                updateCloudBadge('local');
                 showToast("Tersimpan di browser lokal!");
             }
         }
 
         // ==========================================
-        // 4. NAVIGASI TOP BAR & RESPONSIVE DRAWER
+        // 4. NAVIGASI & RESPONSIVE MENU
         // ==========================================
         window.navigateTo = function(targetPage) {
             currentPage = targetPage;
@@ -1142,33 +1143,28 @@
             const activeView = document.getElementById(`view-${targetPage}`);
             if (activeView) activeView.classList.remove('hidden');
 
-            document.querySelectorAll('#desktop-nav .nav-btn').forEach(btn => {
+            document.querySelectorAll('.nav-btn').forEach(btn => {
                 const isTarget = btn.getAttribute('data-target') === targetPage;
                 if (isTarget) {
-                    btn.classList.remove('text-white/90', 'font-medium');
-                    btn.classList.add('text-emerald-400', 'font-bold');
+                    btn.className = "nav-btn px-3 py-2 rounded-full text-sm font-bold text-emerald-400 transition whitespace-nowrap flex items-center gap-1.5";
                 } else {
-                    btn.classList.remove('text-emerald-400', 'font-bold');
-                    btn.classList.add('text-white/90', 'font-medium');
+                    btn.className = "nav-btn px-3 py-2 rounded-full text-sm font-medium text-white/90 hover:text-emerald-400 transition whitespace-nowrap flex items-center gap-1.5";
                 }
             });
 
-            const drawer = document.getElementById('mobile-nav-drawer');
-            if (drawer && !drawer.classList.contains('hidden')) {
-                drawer.classList.add('hidden');
+            const mobileDrawer = document.getElementById('mobile-nav-drawer');
+            if (mobileDrawer && !mobileDrawer.classList.contains('hidden')) {
+                mobileDrawer.classList.add('hidden');
             }
 
-            const mainEl = document.querySelector('main');
-            if (targetPage !== 'beranda' && mainEl) {
-                mainEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
-            } else {
-                window.scrollTo({ top: 0, behavior: 'smooth' });
-            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
         };
 
         window.toggleMobileMenu = function() {
-            const drawer = document.getElementById('mobile-nav-drawer');
-            if (drawer) drawer.classList.toggle('hidden');
+            const mobileDrawer = document.getElementById('mobile-nav-drawer');
+            if (mobileDrawer) {
+                mobileDrawer.classList.toggle('hidden');
+            }
         };
 
         // ==========================================
@@ -1255,13 +1251,13 @@
             if (!raw) return '';
             const driveMatch = raw.match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?id=)([a-zA-Z0-9_-]+)/);
             if (driveMatch && driveMatch[1]) {
-                return `https://drive.google.com/thumbnail?id=${driveMatch[1]}&sz=w1200`;
+                return `https://drive.google.com/thumbnail?id=${driveMatch[1]}&sz=w1000`;
             }
             return raw;
         }
 
         function renderAll() {
-            // Hero Banner
+            // Banner & Slide Hero
             document.getElementById('banner-title').textContent = schoolData.banner.title;
             document.getElementById('banner-subtitle').textContent = schoolData.banner.subtitle;
             setHeroSlide(currentHeroSlide);
@@ -1281,30 +1277,30 @@
                 }
             }
 
-            // Badge jumlah di navbar
+            // Badge jumlah di navbar desktop & mobile
             document.getElementById('badge-berita').textContent = schoolData.news.length;
             document.getElementById('badge-pengumuman').textContent = schoolData.announcements.length;
             const badgeBeritaMob = document.getElementById('badge-berita-mobile');
-            const badgePengumumanMob = document.getElementById('badge-pengumuman-mobile');
+            const badgePengMob = document.getElementById('badge-pengumuman-mobile');
             if (badgeBeritaMob) badgeBeritaMob.textContent = schoolData.news.length;
-            if (badgePengumumanMob) badgePengumumanMob.textContent = schoolData.announcements.length;
+            if (badgePengMob) badgePengMob.textContent = schoolData.announcements.length;
 
-            // Statistik Beranda (Kartu mengambang)
+            // Statistik Beranda
             const statsItems = [
-                { key: 'siswa', label: 'Peserta Didik', value: schoolData.stats.siswa, icon: 'fa-children', color: 'bg-emerald-100 text-emerald-600' },
-                { key: 'guru', label: 'Guru & Tendik', value: schoolData.stats.guru, icon: 'fa-chalkboard-user', color: 'bg-skybrand-100 text-skybrand-500' },
-                { key: 'rombel', label: 'Rombel Kelas', value: schoolData.stats.rombel, icon: 'fa-door-open', color: 'bg-indigo-100 text-indigo-600' },
+                { key: 'siswa', label: 'Peserta Didik', value: schoolData.stats.siswa, icon: 'fa-children', color: 'bg-skybrand-100 text-skybrand-500' },
+                { key: 'guru', label: 'Guru & Tendik', value: schoolData.stats.guru, icon: 'fa-chalkboard-user', color: 'bg-indigo-100 text-indigo-600' },
+                { key: 'rombel', label: 'Rombel Kelas', value: schoolData.stats.rombel, icon: 'fa-door-open', color: 'bg-emerald-100 text-emerald-600' },
                 { key: 'akreditasi', label: 'Akreditasi', value: schoolData.stats.akreditasi, icon: 'fa-award', color: 'bg-amber-100 text-amber-600' }
             ];
             document.getElementById('stats-grid').innerHTML = statsItems.map(item => `
-                <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-md border border-slate-200/80 flex items-center justify-between gap-3 hover:shadow-lg transition">
+                <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-xs border border-slate-200/80 flex items-center justify-between gap-3 hover:shadow-md transition">
                     <div class="flex items-center gap-3.5 min-w-0">
                         <div class="w-11 h-11 rounded-2xl ${item.color} flex items-center justify-center text-lg shrink-0">
                             <i class="fa-solid ${item.icon}"></i>
                         </div>
                         <div class="min-w-0">
                             <p class="text-xs text-slate-500 font-medium truncate">${item.label}</p>
-                            <p class="font-display text-lg sm:text-xl font-extrabold text-slate-900 truncate">${item.value}</p>
+                            <p class="text-lg sm:text-xl font-extrabold text-slate-900 truncate">${item.value}</p>
                         </div>
                     </div>
                     ${isAdminMode ? `<button onclick="editStat('${item.key}', '${item.label}')" class="text-slate-400 hover:text-brandgreen-600 p-1.5" title="Ubah Angka"><i class="fa-solid fa-pen text-xs"></i></button>` : ''}
@@ -1313,7 +1309,7 @@
 
             // Pemberitahuan di Beranda (Max 3, tampil penuh tanpa terpotong)
             document.getElementById('home-announcements-list').innerHTML = schoolData.announcements.slice(0, 3).map(ann => `
-                <div class="p-4 rounded-2xl bg-slate-50 hover:bg-emerald-50/40 border border-slate-200/70 transition">
+                <div class="p-4 rounded-2xl bg-slate-50 hover:bg-emerald-50/50 border border-slate-200/70 transition">
                     <div class="flex items-center justify-between gap-2 mb-1.5">
                         <span class="text-[10px] font-bold uppercase px-2.5 py-0.5 rounded-md ${ann.priority === 'Penting' ? 'bg-rose-100 text-rose-700' : 'bg-amber-100 text-amber-800'}">${ann.priority}</span>
                         <span class="text-[11px] text-slate-400">${ann.date}</span>
@@ -1328,8 +1324,8 @@
                 </div>
             `).join('');
 
-            // Berita Terbaru di Beranda (Max 3)
-            document.getElementById('home-news-list').innerHTML = schoolData.news.slice(0, 3).map(n => {
+            // Berita Terbaru di Beranda (Max 4)
+            document.getElementById('home-news-list').innerHTML = schoolData.news.slice(0, 4).map(n => {
                 const imgUrl = normalizeImageUrl(n.image);
                 return `
                 <article onclick="openNewsDetail(${n.id})" class="group cursor-pointer rounded-2xl border border-slate-200/80 overflow-hidden hover:shadow-md transition flex flex-col justify-between bg-slate-50/50">
@@ -1344,11 +1340,39 @@
                         </div>
                     </div>
                     <div class="px-4 pb-3.5 pt-1 flex items-center justify-between">
-                        <span class="text-xs font-bold text-brandgreen-600 group-hover:translate-x-1 transition inline-flex items-center gap-1">Baca selengkapnya &rarr;</span>
+                        <span class="text-xs font-semibold text-brandgreen-600 group-hover:translate-x-1 transition inline-flex items-center gap-1">Baca selengkapnya &rarr;</span>
                         ${n.driveLink ? `<i class="fa-brands fa-google-drive text-slate-400 text-xs" title="Tersedia lampiran Google Drive"></i>` : ''}
                     </div>
                 </article>
             `}).join('');
+
+            // Widget Kolom Kanan: 5 Riwayat Ringkas Pemberitahuan Terbaru
+            const recentAnnEl = document.getElementById('sidebar-recent-announcements');
+            if (recentAnnEl) {
+                recentAnnEl.innerHTML = schoolData.announcements.slice(0, 5).map(ann => `
+                    <li onclick="navigateTo('pemberitahuan')" class="group cursor-pointer p-3 rounded-2xl bg-slate-50 hover:bg-amber-50/70 border border-slate-200/60 transition">
+                        <div class="flex items-center justify-between gap-2 mb-1">
+                            <span class="text-[10px] font-bold px-2 py-0.5 rounded-md ${ann.priority === 'Penting' ? 'bg-rose-100 text-rose-700' : 'bg-amber-100 text-amber-800'}">${ann.priority}</span>
+                            <span class="text-[10px] text-slate-400">${ann.date}</span>
+                        </div>
+                        <p class="text-xs font-bold text-slate-800 group-hover:text-brandgreen-600 line-clamp-2 transition">${ann.title}</p>
+                    </li>
+                `).join('');
+            }
+
+            // Widget Kolom Kanan: 5 Riwayat Ringkas Berita Terbaru
+            const recentNewsEl = document.getElementById('sidebar-recent-news');
+            if (recentNewsEl) {
+                recentNewsEl.innerHTML = schoolData.news.slice(0, 5).map(n => `
+                    <li onclick="openNewsDetail(${n.id})" class="group cursor-pointer p-3 rounded-2xl bg-slate-50 hover:bg-emerald-50/60 border border-slate-200/60 transition">
+                        <div class="flex items-center justify-between gap-2 mb-1">
+                            <span class="text-[10px] font-bold px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-800">${n.category}</span>
+                            <span class="text-[10px] text-slate-400">${n.date}</span>
+                        </div>
+                        <p class="text-xs font-bold text-slate-800 group-hover:text-brandgreen-600 line-clamp-2 transition">${n.title}</p>
+                    </li>
+                `).join('');
+            }
 
             // Cuplikan Galeri di Beranda (Max 3)
             document.getElementById('home-gallery-list').innerHTML = schoolData.gallery.slice(0, 3).map(g => {
@@ -1417,7 +1441,7 @@
                             <span class="text-xs text-slate-400"><i class="fa-regular fa-calendar mr-1"></i>${ann.date}</span>
                         </div>
                         <h3 class="font-bold text-lg text-slate-900">${ann.title}</h3>
-                        <p class="text-sm text-slate-600 leading-relaxed">${ann.content}</p>
+                        <p class="text-sm text-slate-600 leading-relaxed whitespace-pre-line">${ann.content}</p>
                         ${ann.driveLink ? `
                             <div class="pt-2">
                                 <a href="${ann.driveLink}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-emerald-50 hover:bg-brandgreen-500 text-emerald-800 hover:text-white text-xs font-bold transition">
@@ -1466,42 +1490,6 @@
                     </div>
                 </div>
             `}).join('');
-
-            // Widget Kolom Kanan: 5 Riwayat Ringkas Pemberitahuan Terbaru
-            const recentAnnEl = document.getElementById('sidebar-recent-announcements');
-            if (recentAnnEl) {
-                recentAnnEl.innerHTML = schoolData.announcements.length
-                    ? schoolData.announcements.slice(0, 5).map((ann, idx) => `
-                        <li onclick="navigateTo('pemberitahuan')" class="group cursor-pointer p-3 rounded-2xl bg-slate-50 hover:bg-amber-50/70 border border-slate-200/60 transition">
-                            <div class="flex items-center justify-between gap-2 mb-1">
-                                <span class="text-[10px] font-bold px-2 py-0.5 rounded-md ${ann.priority === 'Penting' ? 'bg-rose-100 text-rose-700' : 'bg-amber-100 text-amber-800'}">#${idx + 1} &bull; ${ann.priority}</span>
-                                <span class="text-[10px] text-slate-400">${ann.date}</span>
-                            </div>
-                            <p class="text-xs font-bold text-slate-800 group-hover:text-navy-900 line-clamp-2 leading-snug">${ann.title}</p>
-                        </li>
-                    `).join('')
-                    : `<li class="text-xs text-slate-400 text-center py-4">Belum ada riwayat pemberitahuan.</li>`;
-            }
-
-            // Widget Kolom Kanan: 5 Riwayat Ringkas Berita Terbaru
-            const recentNewsEl = document.getElementById('sidebar-recent-news');
-            if (recentNewsEl) {
-                recentNewsEl.innerHTML = schoolData.news.length
-                    ? schoolData.news.slice(0, 5).map((n, idx) => `
-                        <li onclick="openNewsDetail(${n.id})" class="group cursor-pointer p-3 rounded-2xl bg-slate-50 hover:bg-emerald-50/60 border border-slate-200/60 transition flex items-start gap-2.5">
-                            <span class="w-6 h-6 rounded-lg bg-navy-900 text-white text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5">${idx + 1}</span>
-                            <div class="min-w-0 flex-1">
-                                <p class="text-xs font-bold text-slate-800 group-hover:text-brandgreen-600 line-clamp-2 leading-snug">${n.title}</p>
-                                <div class="flex items-center gap-2 mt-1 text-[10px] text-slate-400">
-                                    <span class="font-semibold text-brandgreen-600">${n.category}</span>
-                                    <span>&bull;</span>
-                                    <span>${n.date}</span>
-                                </div>
-                            </div>
-                        </li>
-                    `).join('')
-                    : `<li class="text-xs text-slate-400 text-center py-4">Belum ada riwayat berita.</li>`;
-            }
         }
 
         // ==========================================
@@ -1511,7 +1499,6 @@
             document.getElementById(id).classList.add('hidden');
         };
 
-        // Pengaturan & Sinkronisasi Ringan GAS
         window.openGasConfigModal = function() {
             document.getElementById('input-gas-url').value = schoolData.gasApiUrl || '';
             document.getElementById('gas-config-modal').classList.remove('hidden');
@@ -1529,8 +1516,6 @@
             renderAll();
             if (url) {
                 await syncStatsFromGas(true);
-            } else {
-                updateCloudBadge(isCloudConnected ? 'connected' : 'local');
             }
         };
 
@@ -1552,7 +1537,6 @@
                 if (data && data.status === 'success') {
                     let changed = false;
 
-                    // Muat konten CMS (Berita, Pengumuman, Galeri, Profil, Banner, PIN) dari Google Sheets jika tersedia
                     if (data.cms && typeof data.cms === 'object') {
                         if (data.cms.adminPin) schoolData.adminPin = data.cms.adminPin;
                         if (data.cms.banner) schoolData.banner = { ...schoolData.banner, ...data.cms.banner };
@@ -1566,7 +1550,6 @@
                         changed = true;
                     }
 
-                    // Perbarui statistik real-time dari tab DATA MURID & GTK
                     if (data.siswa && schoolData.stats.siswa !== data.siswa) {
                         schoolData.stats.siswa = data.siswa;
                         changed = true;
@@ -1582,7 +1565,6 @@
 
                     saveToLocalStorage();
                     renderAll();
-                    updateCloudBadge(isCloudConnected ? 'connected' : 'gas');
                     if (forceRefresh) {
                         showToast(`Data berhasil disinkronkan (${data.updatedAt || 'Baru saja'})`);
                     } else if (changed) {
@@ -1599,24 +1581,33 @@
             }
         };
 
-        // Edit Sambutan Banner & Foto Hero
+        // Edit Sambutan Banner & Foto Hero (Hingga 3 Slide)
         window.openEditBannerModal = function() {
             document.getElementById('input-banner-title').value = schoolData.banner.title;
             document.getElementById('input-banner-subtitle').value = schoolData.banner.subtitle;
-            document.getElementById('input-banner-hero-image').value = schoolData.banner.heroImage || '';
+            const imgs = Array.isArray(schoolData.banner.heroImages) && schoolData.banner.heroImages.length
+                ? schoolData.banner.heroImages
+                : (schoolData.banner.heroImage ? [schoolData.banner.heroImage] : []);
+            document.getElementById('input-banner-hero-image-1').value = imgs[0] || '';
+            document.getElementById('input-banner-hero-image-2').value = imgs[1] || '';
+            document.getElementById('input-banner-hero-image-3').value = imgs[2] || '';
             document.getElementById('edit-banner-modal').classList.remove('hidden');
         };
         window.saveBannerChanges = async function() {
             const title = document.getElementById('input-banner-title').value.trim();
             const subtitle = document.getElementById('input-banner-subtitle').value.trim();
-            const heroImage = document.getElementById('input-banner-hero-image').value.trim();
+            const img1 = document.getElementById('input-banner-hero-image-1').value.trim();
+            const img2 = document.getElementById('input-banner-hero-image-2').value.trim();
+            const img3 = document.getElementById('input-banner-hero-image-3').value.trim();
             if (!title) {
                 showToast("Judul banner wajib diisi!");
                 return;
             }
             schoolData.banner.title = title;
             schoolData.banner.subtitle = subtitle;
-            schoolData.banner.heroImage = heroImage;
+            schoolData.banner.heroImages = [img1, img2, img3].filter(Boolean);
+            schoolData.banner.heroImage = img1;
+            currentHeroSlide = 0;
             closeModal('edit-banner-modal');
             await saveSchoolDataToCloud();
         };
@@ -1869,6 +1860,7 @@
             });
             document.getElementById('footer-year').textContent = now.getFullYear();
             renderAll();
+            startHeroAutoSlide();
             initCloudDatabase().then(() => {
                 if (schoolData.gasApiUrl) {
                     syncStatsFromGas(false);
